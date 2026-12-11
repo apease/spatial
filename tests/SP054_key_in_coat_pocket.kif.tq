@@ -7,6 +7,9 @@
 (note SP054_key_in_coat_pocket)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Key1 Key)
 (instance Pocket1 Pocket)

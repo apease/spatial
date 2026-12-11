@@ -8,6 +8,8 @@
 (note SP082_oil_on_water)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Oil1 Oil)
 (instance Water1 FreshWater)

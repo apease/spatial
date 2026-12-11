@@ -8,6 +8,9 @@
 (note SP003_three_shelves)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance TopShelf Shelf)
 (instance MiddleShelf Shelf)

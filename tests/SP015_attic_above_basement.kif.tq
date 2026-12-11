@@ -7,6 +7,9 @@
 (note SP015_attic_above_basement)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Attic1 Room)
 (instance Bedroom1 Room)

@@ -8,6 +8,11 @@
 (note SP078_coffee_in_cup_on_saucer)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file Food.kif)
+(file background.kif)
 
 (instance Cup1 DrinkingCup)
 (instance Saucer1 Plate)

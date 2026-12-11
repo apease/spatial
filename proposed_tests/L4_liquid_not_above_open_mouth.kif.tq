@@ -3,6 +3,9 @@
 ;; mouth.
 (note L4_liquid_not_above_open_mouth)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file proposed_sumo_additions.kif)
 (instance Glass1 DrinkingCup)
 (instance Table1 Table)
 (orientation Glass1 Table1 On)

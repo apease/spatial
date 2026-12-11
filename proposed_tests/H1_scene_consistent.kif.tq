@@ -2,6 +2,10 @@
 ;; with coffee in the cup.  The query is false; a proof means inconsistency.
 (note H1_scene_consistent)
 (time 300)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file proposed_sumo_additions.kif)
 (instance Cup1 DrinkingCup)
 (instance Cup1 CorpuscularObject)
 (instance CupHole1 HoleRegion)

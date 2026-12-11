@@ -8,6 +8,9 @@
 (note SP057_nested_regions_inside)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Park1 Park)
 (instance District1 GeopoliticalArea)

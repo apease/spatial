@@ -68,6 +68,12 @@ tests at a time, on three provers:
 Software: Sigma-rs 2.4.1, source build at commit 5cb9415 (branch
 `fix/temporal-validation-bugs`).  `scripts/run_tests.sh` reproduces every run.
 
+Each test names the files it needs with the TQ meta-predicate `(file F)`.  Run
+with `TQFILES=1`, against a knowledge base of only those files, every test
+whose answer the full run proves is still entailed: where a prover loses a
+proof (SP031, SP038, SP064 and, on SUPr, SP004 and SP083), the problem is
+proved without selection from its own files, so the loss is one of selection.
+
 ## Results
 
 <!-- results:start -->

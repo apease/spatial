@@ -7,6 +7,11 @@
 (note SP012_fly_above_cake_on_plate)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file Food.kif)
+(file background.kif)
 
 (instance Fly1 Insect)
 (instance Bun1 BreadOrBiscuit)

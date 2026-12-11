@@ -7,6 +7,8 @@
 (note SP069_filler_touch_reaches_hole)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Peg1 Artifact)
 (instance Board1 Wood)

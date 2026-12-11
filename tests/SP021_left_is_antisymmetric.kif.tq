@@ -7,6 +7,8 @@
 (note SP021_left_is_antisymmetric)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Lamp1 LightFixture)
 (instance Clock1 Clock)

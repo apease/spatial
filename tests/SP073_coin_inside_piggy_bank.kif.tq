@@ -7,6 +7,8 @@
 (note SP073_coin_inside_piggy_bank)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Coin1 CurrencyCoin)
 (instance Bank1 Container)

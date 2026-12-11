@@ -6,6 +6,8 @@
 (note SP038_meeting_is_not_overlapping)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Tile1 Artifact)
 (instance Tile2 Artifact)

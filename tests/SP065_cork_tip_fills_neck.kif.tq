@@ -7,6 +7,8 @@
 (note SP065_cork_tip_fills_neck)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Cork1 Plug)
 (instance CorkTip1 Artifact)

@@ -6,6 +6,8 @@
 (note SP096_size_is_asymmetric)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Horse1 Horse)
 (instance Dog1 DomesticDog)

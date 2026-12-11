@@ -7,6 +7,9 @@
 (note SP017_knife_right_of_plate)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
 
 (instance Knife1 Knife)
 (instance Plate1 Plate)

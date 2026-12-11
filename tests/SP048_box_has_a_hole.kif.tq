@@ -7,6 +7,8 @@
 (note SP048_box_has_a_hole)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Box1 Box)
 (instance Ball1 Ball)

@@ -8,6 +8,9 @@
 (note SP099_milk_in_carton_in_fridge)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Fridge1 Refrigerator)
 (instance Carton1 Container)

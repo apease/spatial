@@ -7,6 +7,8 @@
 (note SP034_blanket_covers_bed)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Blanket1 Blanket)
 (instance Bed1 Bed)

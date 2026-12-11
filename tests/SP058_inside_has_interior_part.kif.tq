@@ -7,6 +7,8 @@
 (note SP058_inside_has_interior_part)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Diver1 Human)
 (instance Region1 UnderwaterRegion)

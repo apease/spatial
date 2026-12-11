@@ -7,6 +7,9 @@
 (note SP036_painting_meets_door)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Painting1 PaintedPicture)
 (instance Door1 Door)

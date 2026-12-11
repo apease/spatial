@@ -7,6 +7,9 @@
 (note SP049_bird_in_cave)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Geography.kif)
 
 (instance Cave1 Cave)
 (instance Hill1 Hill)

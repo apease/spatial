@@ -2,6 +2,9 @@
 ;; A self-connected hole with two distinct openings is a Perforation.
 (note H2_two_openings_perforation)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file proposed_sumo_additions.kif)
 (instance Washer1 CorpuscularObject)
 (instance WasherHole1 HoleRegion)
 (instance WasherHole1 SelfConnectedObject)

@@ -7,6 +7,9 @@
 (note SP085_mud_on_boot)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Mud1 Soil)
 (instance Sole1 Artifact)

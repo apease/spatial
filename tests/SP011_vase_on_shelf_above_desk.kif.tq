@@ -7,6 +7,10 @@
 (note SP011_vase_on_shelf_above_desk)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file background.kif)
 
 (instance Vase1 Vase)
 (instance Shelf1 Shelf)

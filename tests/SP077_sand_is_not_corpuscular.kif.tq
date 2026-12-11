@@ -7,6 +7,10 @@
 (note SP077_sand_is_not_corpuscular)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file Geography.kif)
 
 (instance Sand1 Sand)
 (instance Pail1 Bucket)

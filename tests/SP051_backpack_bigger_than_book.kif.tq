@@ -8,6 +8,10 @@
 (note SP051_backpack_bigger_than_book)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file background.kif)
 
 (instance Backpack1 Backpack)
 (instance Book1 Book)

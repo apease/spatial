@@ -6,6 +6,8 @@
 (note SP060_hole_does_not_overlap_host)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Tube1 Tube)
 (hole TubeHole1 Tube1)

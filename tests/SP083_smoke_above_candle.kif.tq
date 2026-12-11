@@ -6,6 +6,8 @@
 (note SP083_smoke_above_candle)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Smoke1 Smoke)
 (instance Candle1 Candle)

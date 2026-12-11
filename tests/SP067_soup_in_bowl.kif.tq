@@ -8,6 +8,11 @@
 (note SP067_soup_in_bowl)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file Food.kif)
+(file background.kif)
 
 (instance Bowl1 Bowl)
 (instance Soup1 Soup)

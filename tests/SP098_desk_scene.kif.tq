@@ -9,6 +9,9 @@
 (note SP098_desk_scene)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Desk1 Desk)
 (instance Mug1 DrinkingMug)

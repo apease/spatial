@@ -7,6 +7,9 @@
 (note SP091_book_meets_tabletop)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Book1 Book)
 (instance Desk1 Desk)

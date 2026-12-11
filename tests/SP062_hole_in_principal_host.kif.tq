@@ -7,6 +7,9 @@
 (note SP062_hole_in_principal_host)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Mug1 DrinkingMug)
 (hole MugHollow1 Mug1)

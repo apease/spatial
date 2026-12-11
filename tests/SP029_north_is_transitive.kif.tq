@@ -7,6 +7,9 @@
 (note SP029_north_is_transitive)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance SeattleCity City)
 (instance PortlandCity City)

@@ -6,6 +6,8 @@
 (note SP095_mouse_smaller_than_cat)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Cat1 DomesticCat)
 (instance Mouse1 Mouse)

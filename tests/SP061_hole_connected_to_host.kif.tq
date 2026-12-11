@@ -7,6 +7,8 @@
 (note SP061_hole_connected_to_host)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Button1 Button)
 (hole ButtonHole1 Button1)

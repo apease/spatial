@@ -8,6 +8,8 @@
 (note SP009_mattress_on_frame)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Bed1 Bed)
 (instance Frame1 BedFrame)

@@ -2,6 +2,10 @@
 ;; in a bottle standing on a table, the water is lower than the air.
 (note L1_water_below_air)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file proposed_sumo_additions.kif)
 (instance Bottle1 Bottle)
 (instance Bottle1 CorpuscularObject)
 (instance Table1 Table)

@@ -7,6 +7,11 @@
 (note SP030_south_to_north)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Geography.kif)
+(file Transportation.kif)
+(file background.kif)
 
 (instance Harbor1 Harbor)
 (instance Station1 TrainStation)

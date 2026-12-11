@@ -8,6 +8,9 @@
 (note SP074_key_in_keyhole)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Key1 Key)
 (instance Lock1 Lock)

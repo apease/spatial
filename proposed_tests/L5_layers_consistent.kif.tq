@@ -3,6 +3,10 @@
 ;; query is false; a proof means the axioms are inconsistent.
 (note L5_layers_consistent)
 (time 300)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file proposed_sumo_additions.kif)
 (instance Bottle1 Bottle)
 (instance Bottle1 CorpuscularObject)
 (instance Table1 Table)

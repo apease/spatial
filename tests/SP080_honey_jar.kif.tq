@@ -7,6 +7,8 @@
 (note SP080_honey_jar)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Pot1 Container)
 (instance Honey1 Honey)

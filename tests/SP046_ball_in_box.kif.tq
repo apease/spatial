@@ -6,6 +6,9 @@
 (note SP046_ball_in_box)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Box1 Box)
 (instance Ball1 Ball)

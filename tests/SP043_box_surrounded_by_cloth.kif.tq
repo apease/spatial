@@ -7,6 +7,8 @@
 (note SP043_box_surrounded_by_cloth)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Box1 Box)
 (instance Cloth1 Fabric)

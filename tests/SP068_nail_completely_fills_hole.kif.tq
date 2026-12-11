@@ -8,6 +8,8 @@
 (note SP068_nail_completely_fills_hole)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Nail1 Nail)
 (instance Plank1 Wood)

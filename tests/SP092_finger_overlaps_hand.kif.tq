@@ -7,6 +7,8 @@
 (note SP092_finger_overlaps_hand)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Finger1 Finger)
 (instance Hand1 Hand)

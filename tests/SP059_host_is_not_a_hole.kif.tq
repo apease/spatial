@@ -6,6 +6,9 @@
 (note SP059_host_is_not_a_hole)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
 
 (instance Bagel1 Bagel)
 (hole BagelHole1 Bagel1)

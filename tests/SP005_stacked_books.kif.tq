@@ -7,6 +7,9 @@
 (note SP005_stacked_books)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Dictionary1 Book)
 (instance Atlas1 Book)

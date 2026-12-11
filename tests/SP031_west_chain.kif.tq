@@ -7,6 +7,10 @@
 (note SP031_west_chain)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Geography.kif)
+(file background.kif)
 
 (instance School1 SchoolBuilding)
 (instance Park1 Park)

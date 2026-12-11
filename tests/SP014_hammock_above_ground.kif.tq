@@ -7,6 +7,8 @@
 (note SP014_hammock_above_ground)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Hammock1 Hammock)
 ;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO

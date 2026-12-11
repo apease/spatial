@@ -7,6 +7,8 @@
 (note SP087_cap_above_bottle_bottom)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Bottle1 Bottle)
 (instance Base1 Artifact)

@@ -8,6 +8,10 @@
 (note SP047_apple_in_bag_in_box)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file background.kif)
 
 (instance Box1 Box)
 (instance Bag1 Bag)

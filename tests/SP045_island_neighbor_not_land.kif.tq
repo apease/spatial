@@ -7,6 +7,8 @@
 (note SP045_island_neighbor_not_land)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Island1 Island)
 (instance Area1 GeographicArea)

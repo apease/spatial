@@ -50,6 +50,14 @@ with `--lang fof`: the problems need no arithmetic.  `BACKENDS` chooses the
 provers (default `"embedded e native"`); `BACKGROUND=proposed_sumo_additions.kif`
 runs the tests with the proposed SUMO additions in place of `background.kif`.
 
+Every test names the files it needs with the TQ meta-predicate `(file F)`:
+`Merge.kif` and `Mid-level-ontology.kif`, the SUMO file that defines each term
+the test uses (and its superclasses), and `background.kif` (or, in
+`proposed_tests/`, `proposed_sumo_additions.kif`) when it needs those rules.
+`generate.py` writes these lines.  `run_tests.sh` stops if a test names a file
+it does not load, and with `TQFILES=1` runs each test against a knowledge base
+of exactly its own files, to check that they are enough.
+
 ## Adding tests and refinements
 
 1. Add or change a problem in `scripts/spatial_data.py` (and, if it needs a new

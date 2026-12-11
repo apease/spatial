@@ -7,6 +7,8 @@
 (note SP013_shower_above_floor)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Shower1 Shower)
 ;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO

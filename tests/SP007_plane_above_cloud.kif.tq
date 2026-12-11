@@ -6,6 +6,10 @@
 (note SP007_plane_above_cloud)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Transportation.kif)
+(file background.kif)
 
 (instance Plane1 Airplane)
 (instance Cloud1 WaterCloud)

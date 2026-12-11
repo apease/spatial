@@ -7,6 +7,8 @@
 (note SP094_elephant_horse_dog)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Elephant1 Elephant)
 (instance Horse1 Horse)

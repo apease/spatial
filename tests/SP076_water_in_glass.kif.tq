@@ -8,6 +8,10 @@
 (note SP076_water_in_glass)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file background.kif)
 
 (instance Glass1 DrinkingCup)
 (instance Water1 TapWater)

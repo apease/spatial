@@ -7,6 +7,8 @@
 (note SP006_mug_on_coaster)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Mug1 DrinkingMug)
 (instance Coaster1 Artifact)

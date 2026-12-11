@@ -7,6 +7,9 @@
 (note SP064_holes_in_cheese)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
 
 (instance Cheese1 Cheese)
 (hole CheeseHole1 Cheese1)

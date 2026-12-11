@@ -6,6 +6,8 @@
 (note SP093_lid_has_container)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Lid1 Lid)
 ;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO

@@ -7,6 +7,8 @@
 (note SP032_pole_vertical_not_horizontal)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Pole1 Mast)
 (instance Ground1 LandArea)

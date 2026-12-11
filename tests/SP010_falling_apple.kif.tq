@@ -7,6 +7,9 @@
 (note SP010_falling_apple)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
 
 (instance Apple1 Apple)
 (instance Branch1 PlantBranch)

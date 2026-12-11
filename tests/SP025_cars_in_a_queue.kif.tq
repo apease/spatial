@@ -7,6 +7,10 @@
 (note SP025_cars_in_a_queue)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Transportation.kif)
+(file background.kif)
 
 (instance Sedan1 Automobile)
 (instance Bus1 Bus)

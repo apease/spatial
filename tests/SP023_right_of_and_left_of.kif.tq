@@ -7,6 +7,8 @@
 (note SP023_right_of_and_left_of)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Clock1 Clock)
 (instance Laptop1 Laptop)

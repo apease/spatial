@@ -7,6 +7,9 @@
 (note SP063_handle_part_of_host)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Cup1 DrinkingCup)
 (instance Handle1 Handle)

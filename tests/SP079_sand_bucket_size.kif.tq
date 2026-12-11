@@ -6,6 +6,11 @@
 (note SP079_sand_bucket_size)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file Geography.kif)
+(file background.kif)
 
 (instance Bucket1 Bucket)
 (instance Sand1 Sand)

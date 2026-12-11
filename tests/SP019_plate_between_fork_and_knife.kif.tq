@@ -7,6 +7,10 @@
 (note SP019_plate_between_fork_and_knife)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file background.kif)
 
 (instance Fork1 Fork)
 (instance Plate1 Plate)

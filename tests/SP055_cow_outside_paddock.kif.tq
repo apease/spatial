@@ -8,6 +8,8 @@
 (note SP055_cow_outside_paddock)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Cow1 Cow)
 (instance Paddock1 LandArea)

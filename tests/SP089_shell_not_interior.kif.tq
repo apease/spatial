@@ -7,6 +7,8 @@
 (note SP089_shell_not_interior)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Egg1 Egg)
 (instance Shell1 AnimalShell)

@@ -6,6 +6,8 @@
 (note SP033_near_houses_not_touching)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Cottage1 House)
 (instance Cottage2 House)

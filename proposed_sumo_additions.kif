@@ -696,3 +696,42 @@ and any &%Liquid is &%denser than any &%Gas.")
       (partlyLocated ?AIR ?HOLE)))
   (not
     (orientation ?LIQUID ?OPENING Higher)))
+
+;; ---------------------------------------------------------------------------
+;; 15. English formats (english_format.kif, or beside each term).  Every new
+;;     term has a termFormat; every new relation also has a format, in the
+;;     style of the existing spatial relations.  A PositionalAttribute's
+;;     termFormat is read inside orientation's format "%1 is %n %3 to %2", as
+;;     for Left ("left of") and North ("north of").
+
+(termFormat EnglishWrittenLanguage TransitivePositionalAttribute
+  "transitive positional attribute")
+(termFormat EnglishWrittenLanguage InFront "in front of")
+(termFormat EnglishWrittenLanguage Behind "behind")
+(termFormat EnglishWrittenLanguage Far "far from")
+(termFormat EnglishWrittenLanguage Higher "higher than")
+(termFormat EnglishWrittenLanguage Lower "lower than")
+(termFormat EnglishWrittenLanguage FoodItem "food item")
+(termFormat EnglishWrittenLanguage Hollow "hollow")
+(termFormat EnglishWrittenLanguage Perforation "perforation")
+(termFormat EnglishWrittenLanguage InternalCavity "internal cavity")
+
+(termFormat EnglishWrittenLanguage orientationFrom "orientation from")
+(format EnglishWrittenLanguage orientationFrom
+  "%1 is %n %3 %2 as seen by %4")
+
+(termFormat EnglishWrittenLanguage supports "supports")
+(format EnglishWrittenLanguage supports "%1 %n{doesn't} &%support%p{s} %2")
+
+(termFormat EnglishWrittenLanguage fitsIn "fits in")
+(format EnglishWrittenLanguage fitsIn "%1 %n{doesn't} &%fit%p{s} in %2")
+
+(termFormat EnglishWrittenLanguage holeOpening "hole opening")
+(format EnglishWrittenLanguage holeOpening "%1 is %n an &%opening of %2")
+
+(termFormat EnglishWrittenLanguage passesThrough "passes through")
+(format EnglishWrittenLanguage passesThrough
+  "the thing moved in %1 %n{doesn't} &%pass%p{es} through %2")
+
+(termFormat EnglishWrittenLanguage denser "denser")
+(format EnglishWrittenLanguage denser "%1 is %n &%denser than %2")

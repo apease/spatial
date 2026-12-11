@@ -7,6 +7,8 @@
 (note SP008_bunk_bed)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance BunkBed1 BunkBed)
 ;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO

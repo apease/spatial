@@ -6,6 +6,8 @@
 (note SP071_crater_has_host)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Crater1 Crater)
 

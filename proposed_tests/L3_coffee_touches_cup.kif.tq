@@ -2,6 +2,11 @@
 ;; coffee in a cup standing on a saucer touches the cup.
 (note L3_coffee_touches_cup)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Objects.kif)
+(file Food.kif)
+(file proposed_sumo_additions.kif)
 (instance Cup1 DrinkingCup)
 (instance Saucer1 Plate)
 (orientation Cup1 Saucer1 On)

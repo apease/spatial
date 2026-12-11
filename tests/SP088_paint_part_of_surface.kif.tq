@@ -7,6 +7,8 @@
 (note SP088_paint_part_of_surface)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Table1 Table)
 (instance Skin1 Artifact)

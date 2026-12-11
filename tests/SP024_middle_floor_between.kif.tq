@@ -7,6 +7,9 @@
 (note SP024_middle_floor_between)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Clock1 Clock)
 (instance Fireplace1 Fireplace)

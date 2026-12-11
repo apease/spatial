@@ -8,6 +8,9 @@
 (note SP075_tunnel_holes_overlap)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Geography.kif)
 
 (instance Hill1 Hill)
 (instance Layer1 Rock)

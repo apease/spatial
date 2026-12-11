@@ -2,6 +2,9 @@
 ;; A Hollow has exactly one opening.
 (note H5_hollow_one_opening)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file proposed_sumo_additions.kif)
 (instance Bowl1 Container)
 (instance BowlHole1 HoleRegion)
 (hole BowlHole1 Bowl1)

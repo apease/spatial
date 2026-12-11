@@ -7,6 +7,8 @@
 (note SP086_label_below_lid)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Jar1 Container)
 (instance Lid1 Lid)

@@ -7,6 +7,8 @@
 (note SP035_adjacent_not_touching_is_near)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Garage1 Garage)
 (instance House1 House)

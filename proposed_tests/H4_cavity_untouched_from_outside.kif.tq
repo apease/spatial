@@ -2,6 +2,9 @@
 ;; Nothing outside an internal cavity and its host is connected with it.
 (note H4_cavity_untouched_from_outside)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file proposed_sumo_additions.kif)
 (instance Glass1 Glass)
 (instance Bubble1 HoleRegion)
 (hole Bubble1 Glass1)

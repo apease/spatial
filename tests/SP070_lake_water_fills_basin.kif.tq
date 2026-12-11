@@ -7,6 +7,9 @@
 (note SP070_lake_water_fills_basin)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Geography.kif)
 
 (instance Tahoe1 Lake)
 

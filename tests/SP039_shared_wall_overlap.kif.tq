@@ -7,6 +7,8 @@
 (note SP039_shared_wall_overlap)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Apt1 ApartmentUnit)
 (instance Apt2 ApartmentUnit)

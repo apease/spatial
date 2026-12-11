@@ -7,6 +7,8 @@
 (note SP066_plug_fills_drain)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Plug1 Plug)
 (instance Drain1 HoleRegion)

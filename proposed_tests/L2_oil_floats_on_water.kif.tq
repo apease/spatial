@@ -2,6 +2,9 @@
 ;; in a jar standing on a shelf, vegetable oil is higher than water.
 (note L2_oil_floats_on_water)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file proposed_sumo_additions.kif)
 (instance Jar1 Container)
 (instance Shelf1 Shelf)
 (orientation Jar1 Shelf1 On)

@@ -8,6 +8,9 @@
 (note SP084_air_in_ball)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file background.kif)
 
 (instance Ball1 Ball)
 (instance Air1 Air)

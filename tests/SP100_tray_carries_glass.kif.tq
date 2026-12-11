@@ -8,6 +8,8 @@
 (note SP100_tray_carries_glass)
 (category SpatialWordProblems)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
 
 (instance Carry1 Carrying)
 (instance Tray1 Tray)
