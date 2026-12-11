@@ -1,0 +1,56 @@
+# Spatial word problems in SUMO
+
+One hundred everyday spatial reasoning problems, formalized in
+[SUMO](https://github.com/ontologyportal/sumo) (SUO-KIF) as Sigma-rs test
+queries (`.kif.tq`), and proved with the three theorem provers Sigma-rs can
+drive: its embedded Vampire, the E prover, and its native prover SUPr.
+
+The problems cover vertical and horizontal order, compass directions, contact
+and proximity, containment, holes (`hole`, `HoleRegion`, `HoleHostFn` and the
+`fills` family), substances (`Substance` versus `CorpuscularObject`), parts and
+surfaces, and size.  The formalizations use only SUMO's own spatial terms:
+`orientation` with `PositionalAttribute`s such as `On`, `Above`, `Left`,
+`Inside`, `Near`, `Adjacent` and `Surrounded`; and `SpatialRelation`s such as
+`connected`, `meetsSpatially`, `overlapsSpatially`, `contains`, `properlyFills`,
+`completelyFills`, `partiallyFills`, `hole`, `covers`, `penetrates`, `between`,
+`larger` and `exactlyLocated`.
+
+| file | contents |
+|---|---|
+| `spatial_word_problems.md` | the 100 problems, their answers and queries (generated) |
+| `tests/SPnnn_slug.kif.tq` | one Sigma-rs test per problem (generated) |
+| `background.kif` | 22 commonsense rules (SB01-SB22) SUMO lacks, written with SUMO terms only |
+| `report.md` | results, prover comparison, SUMO and Sigma-rs findings, and advice on new spatial axioms |
+| `results/results.csv` | the latest run: test, prover, SZS status, seconds |
+| `results/fullkb.csv` | the problems some prover missed, rerun without axiom selection (`FULLKB=1`) |
+| `scripts/spatial_data.py` | the problems and their formalizations: **edit this** |
+| `scripts/generate.py` | writes the tests and the problem list, and checks every term against SUMO |
+| `scripts/run_tests.sh` | builds the knowledge base and runs every test on every prover |
+| `scripts/report.py` | rebuilds the results section of `report.md` from a run |
+| `update.sh` | regenerates the tests, commits, and pushes to GitHub |
+
+## Running the tests
+
+You need Sigma-rs (`sumo`), a SUMO checkout, and E.
+
+```bash
+python3 scripts/generate.py --kbdir ~/workspace/sumo
+SUMO=sumo KBDIR=~/workspace/sumo EPROVER=eprover LIMIT=60 JOBS=4 \
+  scripts/run_tests.sh results/results.csv
+python3 scripts/report.py results/results.csv results/fullkb.csv
+```
+
+`run_tests.sh` loads Merge.kif, Mid-level-ontology.kif, Objects.kif, Food.kif,
+Geography.kif and Transportation.kif with `background.kif`, correcting one
+Merge.kif axiom (`contains` stated backwards; see `report.md`).  Every test runs
+with `--lang fof`: the problems need no arithmetic.  `BACKENDS` chooses the
+provers (default `"embedded e native"`).
+
+## Adding tests and refinements
+
+1. Add or change a problem in `scripts/spatial_data.py` (and, if it needs a new
+   general rule, in `background.kif`, using SUMO terms only).
+2. `python3 scripts/generate.py` checks that every relation, class and attribute
+   is a SUMO term, and rewrites `tests/` and `spatial_word_problems.md`.
+3. Run the tests and `scripts/report.py` as above.
+4. `./update.sh -m "what changed"` commits everything and pushes it to GitHub.

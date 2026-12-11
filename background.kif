@@ -1,0 +1,153 @@
+;; background.kif -- commonsense spatial rules the word problems need that SUMO
+;; does not state.  Every rule is written only with SUMO's own relations,
+;; functions and attributes; no new terms are introduced.  Each rule is named
+;; SBnn in a comment, and spatial_word_problems.md lists the problems that use
+;; it.  report.md discusses which of these belong in SUMO itself.
+
+;; SB01-SB04: the vertical and horizontal orders are transitive.
+;; SB01
+(=>
+  (and
+    (orientation ?A ?B Above)
+    (orientation ?B ?C Above))
+  (orientation ?A ?C Above))
+
+;; SB02
+(=>
+  (and
+    (orientation ?A ?B Below)
+    (orientation ?B ?C Below))
+  (orientation ?A ?C Below))
+
+;; SB03
+(=>
+  (and
+    (orientation ?A ?B Left)
+    (orientation ?B ?C Left))
+  (orientation ?A ?C Left))
+
+;; SB04
+(=>
+  (and
+    (orientation ?A ?B Right)
+    (orientation ?B ?C Right))
+  (orientation ?A ?C Right))
+
+;; SB05: each compass direction is transitive.
+(=>
+  (and
+    (instance ?D DirectionalAttribute)
+    (orientation ?A ?B ?D)
+    (orientation ?B ?C ?D))
+  (orientation ?A ?C ?D))
+
+;; SB06: Above has Below as its converse (SUMO states only Below -> On or Above).
+(=>
+  (orientation ?A ?B Above)
+  (orientation ?B ?A Below))
+
+;; SB07: Left has Right as its converse (SUMO states only Right -> Left).
+(=>
+  (orientation ?A ?B Left)
+  (orientation ?B ?A Right))
+
+;; SB08: something on something that is on a third thing is above the third.
+(=>
+  (and
+    (orientation ?A ?B On)
+    (orientation ?B ?C On))
+  (orientation ?A ?C Above))
+
+;; SB09: something on something above a third thing is above the third.
+(=>
+  (and
+    (orientation ?A ?B On)
+    (orientation ?B ?C Above))
+  (orientation ?A ?C Above))
+
+;; SB10: something above something on a third thing is above the third.
+(=>
+  (and
+    (orientation ?A ?B Above)
+    (orientation ?B ?C On))
+  (orientation ?A ?C Above))
+
+;; SB11: Inside is transitive.
+(=>
+  (and
+    (orientation ?A ?B Inside)
+    (orientation ?B ?C Inside))
+  (orientation ?A ?C Inside))
+
+;; SB12: what a container contains is located at the container.
+(=>
+  (contains ?CONTAINER ?OBJ)
+  (located ?OBJ ?CONTAINER))
+
+;; SB13: a hole is a hole in its principal host (SUMO declares HoleHostFn but
+;; states nothing about it).
+(=>
+  (hole ?HOLE ?OBJ)
+  (hole ?HOLE (HoleHostFn ?HOLE)))
+
+;; SB14: every host of a hole is part of its principal host.
+(=>
+  (hole ?HOLE ?OBJ)
+  (part ?OBJ (HoleHostFn ?HOLE)))
+
+;; SB15: things that meet are connected (SUMO states only the converse
+;; direction, connected -> meetsSpatially or overlapsSpatially).
+(=>
+  (meetsSpatially ?A ?B)
+  (connected ?A ?B))
+
+;; SB16: connection is inherited by wholes: what is connected to a part is
+;; connected to the whole.
+(=>
+  (and
+    (connected ?A ?B)
+    (part ?B ?C))
+  (connected ?A ?C))
+
+;; SB17: a container is larger than what it contains.
+(=>
+  (contains ?CONTAINER ?OBJ)
+  (larger ?CONTAINER ?OBJ))
+
+;; SB18: what has one thing to its left and another to its right is between them.
+(=>
+  (and
+    (orientation ?A ?B Left)
+    (orientation ?C ?B Right))
+  (between ?A ?B ?C))
+
+;; SB19: the middle of a vertical stack is between the top and the bottom.
+(=>
+  (and
+    (orientation ?A ?B Above)
+    (orientation ?B ?C Above))
+  (between ?A ?B ?C))
+
+;; SB20: what is on something meets that thing's top.
+(=>
+  (and
+    (orientation ?A ?B On)
+    (top ?TOP ?B))
+  (meetsSpatially ?A ?TOP))
+
+;; SB21: South and West have North and East as converses (SUMO states only
+;; North -> South and East -> West).
+(=>
+  (orientation ?A ?B South)
+  (orientation ?B ?A North))
+
+(=>
+  (orientation ?A ?B West)
+  (orientation ?B ?A East))
+
+;; SB22: what is located at a part of something is located at the whole.
+(=>
+  (and
+    (located ?OBJ ?PART)
+    (part ?PART ?WHOLE))
+  (located ?OBJ ?WHOLE))
