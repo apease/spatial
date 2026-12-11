@@ -1,0 +1,15 @@
+;; Check of proposed_sumo_additions.kif section 14 (fluids in containers):
+;; coffee in a cup standing on a saucer touches the cup.
+(note L3_coffee_touches_cup)
+(time 60)
+(instance Cup1 DrinkingCup)
+(instance Saucer1 Plate)
+(orientation Cup1 Saucer1 On)
+(instance CupHole1 HoleRegion)
+(hole CupHole1 Cup1)
+(instance Coffee1 Coffee)
+(attribute Coffee1 Liquid)
+(partiallyFills Coffee1 CupHole1)
+(query
+  (connected Coffee1 Cup1))
+(answer yes)

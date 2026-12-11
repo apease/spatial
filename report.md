@@ -75,19 +75,19 @@ Software: Sigma-rs 2.4.1, source build at commit 5cb9415 (branch
 
 | prover | proved | not proved | median time of a proof |
 |---|---:|---:|---:|
-| Vampire (embedded) | 91 | 9 | 2.4 s |
-| E | 88 | 12 | 3.2 s |
-| SUPr | 89 | 11 | 2.1 s |
+| Vampire (embedded) | 92 | 8 | 2.4 s |
+| E | 89 | 11 | 3.2 s |
+| SUPr | 90 | 10 | 2.1 s |
 
-Proved by at least one prover: **93**.  By all three: **84**.  By none: **7**.
+Proved by at least one prover: **94**.  By all three: **85**.  By none: **6**.
 
 ### Statuses
 
 | prover | Theorem | Timeout | GaveUp | CounterSatisfiable | Hang | Error |
 |---|---:|---:|---:|---:|---:|---:|
-| Vampire (embedded) | 91 | 7 | 2 | 0 | 0 | 0 |
-| E | 88 | 12 | 0 | 0 | 0 | 0 |
-| SUPr | 89 | 4 | 6 | 1 | 0 | 0 |
+| Vampire (embedded) | 92 | 7 | 1 | 0 | 0 | 0 |
+| E | 89 | 11 | 0 | 0 | 0 | 0 |
+| SUPr | 90 | 4 | 6 | 0 | 0 | 0 |
 
 Thm = Theorem (proved); T/O = Timeout; CSat = CounterSatisfiable (the prover saturated the selected axioms without a proof, so an axiom the proof needs was not selected or not translated); GaveUp = stopped incomplete; Hang = killed after ignoring the time limit.
 
@@ -97,7 +97,7 @@ Thm = Theorem (proved); T/O = Timeout; CSat = CounterSatisfiable (the prover sat
 |---|---:|---:|---:|---:|
 | Vertical order | 15 | 14 | 14 | 14 |
 | Left, right and between | 10 | 8 | 8 | 8 |
-| Compass directions | 7 | 5 | 4 | 5 |
+| Compass directions | 7 | 6 | 5 | 6 |
 | Contact and proximity | 13 | 13 | 12 | 12 |
 | Containment | 13 | 11 | 11 | 11 |
 | Holes | 17 | 17 | 17 | 16 |
@@ -110,11 +110,11 @@ Thm = Theorem (proved); T/O = Timeout; CSat = CounterSatisfiable (the prover sat
 
 | pattern (Vampire, E, SUPr) | problems |
 |---|---|
-| Vampire (embedded) yes, E yes, SUPr yes | 84: SP001 SP002 SP003 SP005 SP006 SP007 SP009 SP010 SP011 SP012 SP013 SP014 SP015 SP016 SP017 SP018 SP019 SP020 SP023 SP024 SP025 SP026 SP027 SP028 SP030 SP033 SP035 SP036 SP037 SP038 SP039 SP040 SP042 SP043 SP044 SP045 SP046 SP047 SP048 SP049 SP050 SP052 SP054 SP056 SP057 SP058 SP059 SP061 SP062 SP063 SP064 SP065 SP066 SP067 SP068 SP069 SP070 SP071 SP072 SP073 SP074 SP075 SP076 SP077 SP078 SP079 SP080 SP081 SP082 SP083 SP084 SP085 SP086 SP087 SP088 SP089 SP090 SP091 SP093 SP094 SP096 SP097 SP099 SP100 |
+| Vampire (embedded) yes, E yes, SUPr yes | 85: SP001 SP002 SP003 SP005 SP006 SP007 SP009 SP010 SP011 SP012 SP013 SP014 SP015 SP016 SP017 SP018 SP019 SP020 SP023 SP024 SP025 SP026 SP027 SP028 SP030 SP031 SP033 SP035 SP036 SP037 SP038 SP039 SP040 SP042 SP043 SP044 SP045 SP046 SP047 SP048 SP049 SP050 SP052 SP054 SP056 SP057 SP058 SP059 SP061 SP062 SP063 SP064 SP065 SP066 SP067 SP068 SP069 SP070 SP071 SP072 SP073 SP074 SP075 SP076 SP077 SP078 SP079 SP080 SP081 SP082 SP083 SP084 SP085 SP086 SP087 SP088 SP089 SP090 SP091 SP093 SP094 SP096 SP097 SP099 SP100 |
 | Vampire (embedded) yes, E yes, SUPr no | 4: SP008 SP041 SP053 SP060 |
 | Vampire (embedded) yes, E no, SUPr yes | 3: SP029 SP034 SP092 |
 | Vampire (embedded) no, E no, SUPr yes | 2: SP004 SP055 |
-| Vampire (embedded) no, E no, SUPr no | 7: SP021 SP022 SP031 SP032 SP051 SP095 SP098 |
+| Vampire (embedded) no, E no, SUPr no | 6: SP021 SP022 SP032 SP051 SP095 SP098 |
 
 ### The same problems without axiom selection
 
@@ -131,7 +131,7 @@ ternary `connected` axiom removed (see below).
 | SP021 left_is_antisymmetric | T/O / Thm 53.4s | T/O / Thm 56.6s | GaveUp / Thm 4.1s |
 | SP022 not_both_left_and_right | T/O / Thm 54.0s | T/O / Thm 47.3s | T/O / Thm 5.3s |
 | SP029 north_is_transitive | Thm 1.4s / T/O | T/O / T/O | Thm 1.5s / Thm 5.9s |
-| SP031 west_chain | GaveUp / T/O | T/O / T/O | CSat / Thm 2.2s |
+| SP031 west_chain | Thm 2.1s / T/O | Thm 3.3s / T/O | Thm 1.7s / Thm 6.2s |
 | SP032 pole_vertical_not_horizontal | T/O / T/O | T/O / T/O | GaveUp / GaveUp |
 | SP034 blanket_covers_bed | Thm 2.2s / T/O | T/O / T/O | Thm 2.2s / Thm 5.5s |
 | SP041 painting_on_fridge | Thm 2.7s / T/O | Thm 13.2s / T/O | GaveUp / GaveUp |
@@ -177,7 +177,7 @@ ternary `connected` axiom removed (see below).
 | SP028 three_towns_north | Compass directions | Thm 2.1s | Thm 2.1s | Thm 1.8s | - |
 | SP029 north_is_transitive | Compass directions | Thm 1.4s | T/O | Thm 1.5s | SB05 |
 | SP030 south_to_north | Compass directions | Thm 2.3s | Thm 2.5s | Thm 2.0s | SB21 |
-| SP031 west_chain | Compass directions | GaveUp | T/O | CSat | SB05 SB21 |
+| SP031 west_chain | Compass directions | Thm 2.1s | Thm 3.3s | Thm 1.7s | SB05 SB21 |
 | SP032 pole_vertical_not_horizontal | Compass directions | T/O | T/O | GaveUp | - |
 | SP033 near_houses_not_touching | Contact and proximity | Thm 3.2s | Thm 3.2s | Thm 1.9s | - |
 | SP034 blanket_covers_bed | Contact and proximity | Thm 2.2s | T/O | Thm 2.2s | - |
@@ -254,13 +254,17 @@ ternary `connected` axiom removed (see below).
 **Axiom selection.**  SP021 ("Is the clock to the left of the lamp?") needs
 SUMO's rule that an `AntiSymmetricPositionalAttribute` cannot hold both ways;
 SInE does not select it, and every prover fails.  With `--full-kb` all three
-prove it.  SP004 and SP022 behave the same way.  SP031 and SP098 are proved
-without selection by SUPr only: Vampire and E, given the whole knowledge base
-(about 13,000 formulas), time out.  The whole knowledge base costs Vampire five
-problems it proves with selection (SP029, SP034, SP041, SP053, SP092) and E
-three (SP008, SP041, SP053), while SUPr proves with the whole knowledge base
-every problem it proves with selection.  Selection is the right default; the
-full-KB run is a diagnostic.  Without `SIGMA_PINNED_OWNERSHIP_DISABLE=1` SInE
+prove it.  SP004 and SP022 behave the same way.  SP098 is proved without
+selection by SUPr only: Vampire and E, given the whole knowledge base (about
+13,000 formulas), time out.  The whole knowledge base costs Vampire six
+problems it proves with selection (SP029, SP031, SP034, SP041, SP053, SP092)
+and E four (SP008, SP031, SP041, SP053), while SUPr proves with the whole
+knowledge base every problem it proves with selection.  Selection is the right
+default; the full-KB run is a diagnostic.  Selection is also sensitive to the
+words of a problem: SP031 ("the school is west of the park ...") is proved by
+every prover with its school as a `SchoolBuilding`, and by none with the
+same facts about a `LibraryBuilding`, because the class changes which rules
+SInE selects.  Without `SIGMA_PINNED_OWNERSHIP_DISABLE=1` SInE
 also leaves out background rules whose symbols are all common (`orientation`,
 `located`), as in the temporal word problems.
 
@@ -327,8 +331,11 @@ better.
    should be contrary.
 5. **Orders without their properties.**  `Above`, `Below`, `Left`, `Right` and
    `Inside` are not transitive in SUMO, `Above` has no converse rule (only
-   `Below` -> `On` or `Above`), `Left` has none (only `Right` -> `Left`), and
-   South/West have none.  SB01-SB07, SB11 and SB21 add them.
+   `Below` -> `On` or `Above`), and `Left` has none (only `Right` -> `Left`).
+   SB01-SB07 and SB11 add them.  The compass directions have converses through
+   Mid-level-ontology.kif's `oppositeDirection` (`(oppositeDirection North
+   South)`, which is symmetric), so SB21 restates SUMO; it helps the provers
+   only because it is a single short rule.
 6. **Mereotopology gaps.**  `meetsSpatially` does not imply `connected` (only
    the converse direction is stated); connection and location do not pass from
    a part to its whole; nothing makes a container larger than its contents.
@@ -351,13 +358,14 @@ better.
    `(and (connected ?FORK ?STREAM) (connected ?FORK ?BRANCH))`.  Sigma-rs loads
    it without complaint (Sigma-rs finding 5).
 10. **Schools are organizations.**  `School` is an `EducationalOrganization`,
-    a `Group`, so "the school is west of the park" is about a building SUMO's
-    `School` does not name.  A first version of SP031 typed its school as a
-    `School` and, with the artifact typing, was inconsistent (`Collection` and
-    `SelfConnectedObject` are disjoint); the problem now uses
-    `LibraryBuilding`, and the generator rejects a problem that places a
-    `Collection`.  SUMO could add `SchoolBuilding`, as it has
-    `LibraryBuilding` and `HospitalBuilding`.
+    a `Group`; the building is `SchoolBuilding`.  A first version of SP031
+    typed its school as a `School` and, with the artifact typing, was
+    inconsistent (`Collection` and `SelfConnectedObject` are disjoint).  The
+    problem now uses `SchoolBuilding`, and the generator rejects a problem
+    that places a `Collection`.  This is a modeling trap rather than a SUMO
+    error, but `School`'s documentation could point to `SchoolBuilding`.
+
+Findings 1, 4 and 9 are corrected on the SUMO branch `fix/spatial-axioms`.
 
 ## Findings about Sigma-rs
 
@@ -380,67 +388,170 @@ better.
    also check the arity of every use of a relation against its `domain`
    declarations when it loads a file; it accepted Geography.kif's ternary
    `connected` silently.
+6. **SUPr derives a false conclusion.**  Asked to prove `(equal North South)`
+   from the whole knowledge base (original SUMO and `background.kif`, no
+   other additions), SUPr reports `Theorem` in about 11 seconds.  Its proof
+   resolves Merge.kif's `MinFn` axiom (line 5151) with the negated conjecture
+   to get `(not (equal (MinFn South ?V0) North))`, then resolves it with the
+   same axiom again to get `(not (equal (MinFn ?V0 North) (MinFn South
+   ?V1)))`, which does not follow: the axiom allows the minimum to equal
+   either argument.  Embedded Vampire and E find no proof in 300 seconds.
+   Until this is fixed, a SUPr `Theorem` obtained with `--full-kb` should be
+   confirmed with another prover; SUPr cannot be used to probe consistency.
+7. **SInE does not select general schema axioms.**  The proposed additions
+   state transitivity once, for every `TransitivePositionalAttribute`, instead
+   of one rule per attribute.  A query about `Above` then needs
+   `(instance Above TransitivePositionalAttribute)` and the general rule;
+   `Above` occurs in hundreds of axioms, so SInE does not select that fact,
+   and SP003, SP029 and SP030 are not proved with selection although they are
+   entailed.  SUMO prefers such general axioms, so SInE should treat a class
+   membership of a symbol in the query (`(instance Above C)`) as always
+   relevant, together with the rules that quantify over `C`.
 
 ## Advice: spatial knowledge SUMO should add
 
-Beyond promoting the 22 background rules into Merge.kif (they use only
-existing terms), these formalizations would cover common sense that SUMO
-cannot express today.
+`proposed_sumo_additions.kif` drafts all of the following as SUO-KIF for
+review: the 22 background rules restated in general form (SB21 is dropped as
+already entailed), and the new terms below.  It reuses SUMO terms wherever one
+fits, and every formula in it uses only SUMO terms or the 12 new ones.
 
-1. **Properties of positional attributes.**  A class such as
-   `TransitivePositionalAttribute`, and a relation pairing converse attributes,
-   would replace a dozen individual rules:
+1. **Properties of positional attributes.**  SUMO already has
+   `SymmetricPositionalAttribute` and `AntiSymmetricPositionalAttribute`; a
+   third class, `TransitivePositionalAttribute`, would replace six of the
+   background rules:
    ```
    (=>
      (and
-       (instance ?ATTR TransitivePositionalAttribute)
-       (orientation ?A ?B ?ATTR)
-       (orientation ?B ?C ?ATTR))
-     (orientation ?A ?C ?ATTR))
-
-   (=>
-     (and
-       (conversePositionalAttribute ?ATTR1 ?ATTR2)
-       (orientation ?A ?B ?ATTR1))
-     (orientation ?B ?A ?ATTR2))
+       (instance ?P TransitivePositionalAttribute)
+       (orientation ?O1 ?O2 ?P)
+       (orientation ?O2 ?O3 ?P))
+     (orientation ?O1 ?O3 ?P))
    ```
-   with `Above`/`Below`, `Left`/`Right`, `North`/`South`, `East`/`West` and
-   `Inside`/(a new) `Contains` attribute declared accordingly.
+   with `Above`, `Below`, `Left`, `Right`, `Inside` and the eight compass
+   directions as instances.  Converses need no new relation: SUMO's
+   `oppositeDirection` already turns `(orientation A B D)` into
+   `(orientation B A D')`, and `(oppositeDirection Left Right)` extends it from
+   compass directions to the horizontal order.  `Above` and `Below` are not
+   opposites in that sense: SUMO's `Above` excludes contact while `Below` may
+   involve it (the table is below the book on it, but the book is not above
+   the table), so only `Above` -> `Below` holds.  A first draft of the
+   additions stated `(oppositeDirection Above Below)` and "`On` implies
+   `Above`"; both contradict Merge.kif, and Vampire found the contradiction
+   in six of the problems (status `Unsatisfiable`).
 2. **Front and back, near and far.**  SUMO has `FrontFn` and `BackFn` but no
-   `InFrontOf` or `Behind` positional attributes, and `Near` has no opposite
+   `InFront` or `Behind` positional attributes, and `Near` has no opposite
    `Far`.  "The car is behind the truck" cannot be stated.
 3. **Frames of reference.**  `Left` and `Right` depend on a viewpoint: the cup
    is left of the plate from where the diner sits, but right of it from across
    the table.  An optional frame argument (intrinsic, relative to an observer,
    or absolute) on `orientation`, or a relation `orientationFrom`, would let
    SUMO state which.
-4. **Intermediate compass directions** (`NorthEast`, ...) with their relation
-   to the cardinal ones, once finding 4 is fixed.
+4. **Intermediate compass directions.**  Geography.kif has `Northeast`,
+   `Northwest`, `Southeast` and `Southwest`, defined by the cardinal directions
+   (`Northwest` implies `North` and `West`).  Before finding 4 is fixed, any
+   `Northwest` statement is inconsistent with Merge.kif.  They should also be
+   transitive and antisymmetric, as the cardinal directions should.
 5. **Support and gravity.**  `On` implies contact and location but not support.
-   A relation `supports` (the table supports the book), with the rule that an
-   unsupported object falls, would underpin everyday reasoning about stacking,
-   spilling and balance.
+   A relation `supports` (the table supports the book) would underpin everyday
+   reasoning about stacking, spilling and balance.  The rule that an
+   unsupported object falls also needs a notion of a gravitational setting, or
+   it would apply to birds and satellites; the draft leaves it out.
 6. **Fit and capacity.**  Whether a thing fits in a container needs a
    comparison of sizes along every dimension or of volumes.  SUMO's `larger`
    compares lengths only; a `fitsIn` relation, tied to `capacity` and to a
    hole's dimensions, would let SUMO conclude that a suitcase can't hold a
    bicycle.
-7. **Kinds of holes.**  Following Casati and Varzi: perforating holes
-   (through-holes), superficial hollows that open to the outside, and internal
-   cavities; with the rules that only a hollow or a through-hole can be filled
-   from outside, and that a closed container's contents cannot leave it.
+7. **Kinds of holes.**  Casati and Varzi distinguish superficial hollows,
+   perforating tunnels and internal cavities by how a hole opens to the
+   outside.  The draft adds a relation `holeOpening` (an opening is a
+   self-connected superficial part of the hole where it meets what is outside
+   both the hole and its host; distinct openings are not connected) and
+   defines `Hollow`, `Perforation` and `InternalCavity` as the self-connected
+   holes with exactly one, at least two, and no openings.  The restriction to
+   self-connected holes is needed because SUMO makes the sum of two holes in
+   one host a hole, so two dents in a ball would otherwise be a perforation.
+   It follows that nothing outside an internal cavity's host can touch the
+   cavity; a further axiom says that nothing passes through one.
 8. **The RCC-8 relations and their composition.**  SUMO has `connected` (C),
    `overlapsSpatially` (O), `meetsSpatially` (EC), `part` and `properPart`, and
    `interiorPart` approximates a non-tangential proper part.  Adding the
    tangential / non-tangential distinction and the RCC-8 composition table as
-   axioms (if A is a non-tangential part of B and B is disconnected from C,
-   then A is disconnected from C) would make qualitative spatial inference
-   systematic rather than rule by rule.
+   axioms (if A is an interior part of B and B meets C, then A is not
+   connected with C) would make qualitative spatial inference systematic
+   rather than rule by rule.
 9. **Liquids and other substances in containers.**  A liquid takes the shape of
    the part of the container it fills, pours out when the container is
    inverted or holed below its level, and settles below a lighter liquid (oil on
    water).  `partiallyFills` and `properlyFills` are the place to attach these.
+   "The water is below the air in the bottle" cannot be stated with SUMO's
+   attributes: `Below` implies that the other thing is `On` it (and located in
+   it) or `Above` it (not touching), and water and air touch.  The draft adds
+   contact-neutral `Higher` and `Lower` (which `On` and `Above` specialize,
+   and which are true opposites), a qualitative `denser`, and three rules for
+   fluids at rest in a hole of a supported container: separate fluids layer
+   by density, a liquid touches its container, and a liquid is not higher
+   than an opening that meets the outside air.  Being supported stands in
+   for "at rest under gravity", which SUMO has no other way to state.
 10. **Paths through space.**  `traverses`, `crosses` and `penetrates` exist,
     but not passing *through* an opening (`HoleRegion`) or along a surface; a
     relation for motion through a hole would connect the hole vocabulary to
     `Motion`.
+
+## Testing the proposed additions
+
+`proposed_sumo_additions.kif` was loaded with SUMO, with the three axiom fixes
+of the SUMO branch `fix/spatial-axioms`, in three ways.
+
+**Consistency.**  A false conjecture, `(equal North South)`, was given to
+embedded Vampire and E with the whole knowledge base and a 300 s limit, and so
+was a scene with a cup's `Hollow`, a bagel's `Perforation` (two openings) and a
+cavity in cheese (`proposed_tests/H1_scene_consistent.kif.tq`, whose false
+query is that the cup's hole is an `InternalCavity`).  Neither prover found a
+proof, with or without selection.  This is evidence, not proof, of
+consistency.  SUPr cannot be used here (Sigma-rs finding 6).
+
+The check did catch two errors in the first draft.  It stated
+`(oppositeDirection Above Below)` and "`On` implies `Above`".  In Merge.kif
+`Above` excludes contact and `Below` allows it, so both made every `On` fact
+inconsistent; Vampire reported `Unsatisfiable` for six of the problems.  The
+draft now has only `Above` -> `Below` and the stacking rules SB08-SB10.  A rule
+putting a liquid below the gas in a container was withdrawn for the same
+reason (advice 9).
+
+**Hole types.**  `proposed_tests/` holds five entailment checks of the
+definitions of `Hollow`, `Perforation` and `InternalCavity`:
+
+| check | Vampire | E | SUPr |
+|---|---|---|---|
+| H2 two openings make a perforation | Thm | Thm | Thm |
+| H3 a perforation is not a cavity | Thm | Thm | Thm |
+| H4 nothing outside touches a cavity | Thm | Thm | GaveUp |
+| H5 a hollow's openings are one opening | Thm | Thm | Thm |
+| H6 a cavity has no opening | Thm | Thm | Thm |
+
+The definitions follow Merge.kif's hole section, which aligns SUMO with the
+same theory of Casati and Varzi.  A hole does not overlap its host, and a
+perfect filler shares no parts with the hole, so "outside a hole" is stated as
+not overlapping the hole or its host and not being partly located in the hole.
+A `Region` need not be self-connected and SUMO makes the sum of two holes in a
+host a hole, so the classes apply to self-connected holes only.  One
+consequence to review: Merge.kif makes every part of a hole in a host also a
+hole in it, so an opening is itself a hole, with openings of its own.  This is
+consistent with SUMO's statement that no hole is atomic.
+
+**The 100 problems.**  With `BACKGROUND=proposed_sumo_additions.kif`
+(`results/proposed.csv`), in place of `background.kif`:
+
+| prover | background.kif | proposed additions |
+|---|---:|---:|
+| Vampire (embedded) | 92 | 93 |
+| E | 89 | 92 |
+| SUPr | 90 | 90 |
+
+With the additions every prover proves SP004, SP021, SP022 and SP098, and E
+also proves SP034 and SP092.  They lose SP003 (three shelves) and SP030
+(south to north) on every prover, SP029 (north is transitive) on Vampire and
+SUPr, and SP031 on E.  SP003, SP029 and SP030 are still entailed: SUPr
+proves each with the whole knowledge base.  They are lost to selection
+(Sigma-rs finding 7).
+

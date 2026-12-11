@@ -22,6 +22,8 @@
 #   LOGDIR    if set, each run's output is written to LOGDIR/TEST.BACKEND.log
 #   FULLKB    if 1, pass --full-kb: no SInE selection, the whole knowledge base
 #             goes to the prover (a diagnostic for selection failures)
+#   BACKGROUND the rules file loaded with SUMO (default: background.kif); set it
+#             to proposed_sumo_additions.kif to test the proposed SUMO additions
 #
 # The knowledge base is SUMO's Merge.kif, Mid-level-ontology.kif, Objects.kif,
 # Food.kif, Geography.kif and Transportation.kif, plus background.kif.  Merge.kif
@@ -49,6 +51,7 @@ JOBS=${JOBS:-4}
 BACKENDS=${BACKENDS:-"embedded e native"}
 LANG_TPTP=${LANG_TPTP:-fof}
 FULLKB=${FULLKB:-0}
+BACKGROUND=${BACKGROUND:-$here/background.kif}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 DB=${DB:-$work/spatial.lmdb}
@@ -69,7 +72,7 @@ EOF
 if [ ! -d "$DB" ]; then
   "$SUMO" -q --db "$DB" load -f "$work/Merge.kif" -f "$KBDIR/Mid-level-ontology.kif" \
     -f "$KBDIR/Objects.kif" -f "$KBDIR/Food.kif" -f "$KBDIR/Geography.kif" \
-    -f "$KBDIR/Transportation.kif" -f "$here/background.kif" </dev/null >/dev/null 2>&1 \
+    -f "$KBDIR/Transportation.kif" -f "$BACKGROUND" </dev/null >/dev/null 2>&1 \
     || { echo "run_tests.sh: loading the knowledge base failed" >&2; exit 1; }
 fi
 

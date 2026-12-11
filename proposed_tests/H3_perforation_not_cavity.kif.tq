@@ -1,0 +1,12 @@
+;; Check of proposed_sumo_additions.kif section 12 (hole types):
+;; A Perforation is not an InternalCavity (disjointDecomposition).
+(note H3_perforation_not_cavity)
+(time 60)
+(instance Tube1 Tube)
+(instance Bore1 HoleRegion)
+(hole Bore1 Tube1)
+(instance Bore1 Perforation)
+(query
+  (not
+    (instance Bore1 InternalCavity)))
+(answer yes)

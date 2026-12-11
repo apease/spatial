@@ -1,0 +1,691 @@
+;; proposed_sumo_additions.kif -- proposed new spatial modeling for SUMO
+;;
+;; For review.  Each section says where the content would go (Merge.kif or
+;; Mid-level-ontology.kif), what it replaces in background.kif (SBnn), and
+;; which problems in spatial_word_problems.md motivated it.  Existing SUMO
+;; terms are reused wherever one fits:
+;;   oppositeDirection (Mid-level-ontology.kif) gives converses;
+;;   SymmetricPositionalAttribute and AntiSymmetricPositionalAttribute
+;;   (Merge.kif) are the pattern for TransitivePositionalAttribute;
+;;   Northeast, Northwest, Southeast, Southwest (Geography.kif) and
+;;   SchoolBuilding (Mid-level-ontology.kif) already exist.
+;;
+;; New terms: TransitivePositionalAttribute, InFront, Behind, Far,
+;; orientationFrom, supports, fitsIn, Perforation, Hollow, InternalCavity,
+;; passesThrough, holeOpening, FoodItem, Higher, Lower, denser.
+
+;; ---------------------------------------------------------------------------
+;; 1. Transitive positional attributes (Merge.kif, after
+;;    AntiSymmetricPositionalAttribute).  Replaces SB01-SB05 and SB11.
+
+(subclass TransitivePositionalAttribute PositionalAttribute)
+(documentation TransitivePositionalAttribute EnglishWrittenLanguage
+"The class of
+&%PositionalAttributes that chain: if ?O1 has the attribute with respect to
+?O2, and ?O2 with respect to ?O3, then ?O1 has it with respect to ?O3.  &%Above,
+&%Left and &%North are transitive; &%On, &%Near and &%Adjacent are not.")
+
+(=>
+  (and
+    (instance ?P TransitivePositionalAttribute)
+    (orientation ?O1 ?O2 ?P)
+    (orientation ?O2 ?O3 ?P))
+  (orientation ?O1 ?O3 ?P))
+
+(instance Above TransitivePositionalAttribute)
+(instance Below TransitivePositionalAttribute)
+(instance Left TransitivePositionalAttribute)
+(instance Right TransitivePositionalAttribute)
+(instance Inside TransitivePositionalAttribute)
+(instance North TransitivePositionalAttribute)
+(instance South TransitivePositionalAttribute)
+(instance East TransitivePositionalAttribute)
+(instance West TransitivePositionalAttribute)
+(instance Northeast TransitivePositionalAttribute)
+(instance Northwest TransitivePositionalAttribute)
+(instance Southeast TransitivePositionalAttribute)
+(instance Southwest TransitivePositionalAttribute)
+
+;; The same attributes cannot hold both ways (Above, Below, Left and Right
+;; already are AntiSymmetricPositionalAttributes in Merge.kif).
+(instance Inside AntiSymmetricPositionalAttribute)
+(instance North AntiSymmetricPositionalAttribute)
+(instance South AntiSymmetricPositionalAttribute)
+(instance East AntiSymmetricPositionalAttribute)
+(instance West AntiSymmetricPositionalAttribute)
+(instance Northeast AntiSymmetricPositionalAttribute)
+(instance Northwest AntiSymmetricPositionalAttribute)
+(instance Southeast AntiSymmetricPositionalAttribute)
+(instance Southwest AntiSymmetricPositionalAttribute)
+
+;; ---------------------------------------------------------------------------
+;; 2. Converses (Mid-level-ontology.kif, after (oppositeDirection East West),
+;;    and Merge.kif, after Above).  Replaces SB06, SB07 and SB21; SB21 is
+;;    already entailed by (oppositeDirection North South) and
+;;    (oppositeDirection East West) with oppositeDirection's symmetry.
+;;    oppositeDirection's documentation speaks of compass directions only;
+;;    proposed wording: "(oppositeDirection ?DIR1 ?DIR2) means that the
+;;    PositionalAttributes ?DIR1 and ?DIR2 are opposites: whenever ?OBJ1 is
+;;    ?DIR1 of ?OBJ2, ?OBJ2 is ?DIR2 of ?OBJ1."  (oppositeDirection implies
+;;    contraryAttribute, which already holds for these pairs.)
+;;
+;;    Above and Below are NOT opposites in this sense.  In Merge.kif, Above
+;;    excludes contact and Below "may or may not involve contact": a table is
+;;    Below the book On it, but the book is not Above the table.  Only the
+;;    direction from Above to Below holds.
+
+(oppositeDirection Left Right)
+(oppositeDirection InFront Behind)
+
+(=>
+  (orientation ?OBJ1 ?OBJ2 Above)
+  (orientation ?OBJ2 ?OBJ1 Below))
+
+;; ---------------------------------------------------------------------------
+;; 3. Vertical stacks and betweenness (Merge.kif, with On and between).
+;;    Replaces SB08-SB10 and SB18-SB20.  On does not imply Above: Above
+;;    excludes contact (Merge.kif), On requires it.  What is on something on
+;;    (or above) a third thing is above the third, since it does not touch it.
+
+(=>
+  (and
+    (orientation ?OBJ1 ?OBJ2 On)
+    (orientation ?OBJ2 ?OBJ3 On))
+  (orientation ?OBJ1 ?OBJ3 Above))
+
+(=>
+  (and
+    (orientation ?OBJ1 ?OBJ2 On)
+    (orientation ?OBJ2 ?OBJ3 Above))
+  (orientation ?OBJ1 ?OBJ3 Above))
+
+(=>
+  (and
+    (orientation ?OBJ1 ?OBJ2 Above)
+    (orientation ?OBJ2 ?OBJ3 On))
+  (orientation ?OBJ1 ?OBJ3 Above))
+
+;; What is on something meets that thing's top (SB20).
+(=>
+  (and
+    (orientation ?OBJ1 ?OBJ2 On)
+    (top ?TOP ?OBJ2))
+  (meetsSpatially ?OBJ1 ?TOP))
+
+;; The middle of a horizontal row or a vertical stack is between the ends
+;; (SB18, SB19).
+(=>
+  (and
+    (orientation ?OBJ1 ?OBJ2 Left)
+    (orientation ?OBJ2 ?OBJ3 Left))
+  (between ?OBJ1 ?OBJ2 ?OBJ3))
+
+(=>
+  (and
+    (orientation ?OBJ1 ?OBJ2 Above)
+    (orientation ?OBJ2 ?OBJ3 Above))
+  (between ?OBJ1 ?OBJ2 ?OBJ3))
+
+;; ---------------------------------------------------------------------------
+;; 4. HoleHostFn (Merge.kif, after the declaration of HoleHostFn, which has no
+;;    axioms).  Replaces SB13 and SB14.
+
+;; A hole is a hole in its principal host.
+(=>
+  (hole ?HOLE ?OBJ)
+  (hole ?HOLE
+    (HoleHostFn ?HOLE)))
+
+;; Every host of a hole is part of its principal host.
+(=>
+  (hole ?HOLE ?OBJ)
+  (part ?OBJ
+    (HoleHostFn ?HOLE)))
+
+;; ---------------------------------------------------------------------------
+;; 5. Connection, location and size (Merge.kif, with connected, located,
+;;    contains and larger).  Replaces SB12, SB15-SB17 and SB22.
+
+;; Things that meet are connected (SUMO states only that connected things
+;; meet or overlap).
+(=>
+  (meetsSpatially ?OBJ1 ?OBJ2)
+  (connected ?OBJ1 ?OBJ2))
+
+;; What is connected to a part is connected to the whole.
+(=>
+  (and
+    (connected ?OBJ1 ?OBJ2)
+    (part ?OBJ2 ?OBJ3))
+  (connected ?OBJ1 ?OBJ3))
+
+;; What is located at a part is located at the whole.
+(=>
+  (and
+    (located ?OBJ ?PART)
+    (part ?PART ?WHOLE))
+  (located ?OBJ ?WHOLE))
+
+;; What a container contains is located at the container (stronger than
+;; Merge.kif's partlyLocated, once that axiom's arguments are corrected).
+(=>
+  (contains ?BIG ?SMALL)
+  (located ?SMALL ?BIG))
+
+;; A container is larger than what it contains.
+(=>
+  (contains ?BIG ?SMALL)
+  (larger ?BIG ?SMALL))
+
+;; An interior part of something is not connected with anything that merely
+;; meets that thing (an RCC-8 composition: NTPP followed by EC gives DC).
+(=>
+  (and
+    (interiorPart ?OBJ1 ?OBJ2)
+    (meetsSpatially ?OBJ2 ?OBJ3))
+  (not
+    (connected ?OBJ1 ?OBJ3)))
+
+;; ---------------------------------------------------------------------------
+;; 6. Artifacts that are corpuscular objects (Merge.kif and
+;;    Mid-level-ontology.kif, beside each class's existing subclass
+;;    statements).  Artifact's only superclass is Object, so no box, table or
+;;    window is a SelfConnectedObject, and contains, hole, top, bottom and side
+;;    cannot apply to one.  None of these classes has a subclass anywhere in
+;;    SUMO that is a Substance or a Collection.
+;;
+;;    Device would be the natural place for most of this, but 11 of its
+;;    subclasses are Substances or Collections and would become
+;;    contradictory: Glue (a Mixture); Train, FirearmShot and
+;;    RemoteKeylessSystem (CollectionOfObjects); AppleIPod and its four
+;;    subclasses, BabyMonitoringSystem (systems, which are Collections); and
+;;    ElectricBlanket (a Fabric, which is a Substance).  Once those are
+;;    reclassified, (subclass Device CorpuscularObject) can replace the
+;;    Container line below.
+
+(subclass Container CorpuscularObject)
+(subclass Furniture CorpuscularObject)
+(subclass StationaryArtifact CorpuscularObject)
+(subclass Pottery CorpuscularObject)
+(subclass WearableItem CorpuscularObject)
+(subclass Mattress CorpuscularObject)
+(subclass Pillow CorpuscularObject)
+(subclass BedFrame CorpuscularObject)
+(subclass Shelf CorpuscularObject)
+(subclass Ladder CorpuscularObject)
+(subclass Mirror CorpuscularObject)
+(subclass PictureFrame CorpuscularObject)
+(subclass Window CorpuscularObject)
+(subclass Wheel CorpuscularObject)
+(subclass VehicleTire CorpuscularObject)
+(subclass Plug CorpuscularObject)
+(subclass Tube CorpuscularObject)
+(subclass Mast CorpuscularObject)
+(subclass Sail CorpuscularObject)
+(subclass Shield CorpuscularObject)
+(subclass BoardOrBlock CorpuscularObject)
+(subclass GameArtifact CorpuscularObject)
+(subclass DisplayArtifact CorpuscularObject)
+(subclass Bandage CorpuscularObject)
+
+;; ---------------------------------------------------------------------------
+;; 7. Food items (Mid-level-ontology.kif, after PreparedFood).  Bagel, Cheese
+;;    and BreadOrBiscuit are Substances (PreparedFood is a Mixture), so "a
+;;    bagel" or "a slice of cheese" cannot be counted, have a hole, or sit on a
+;;    plate as one object.  FoodItem is the countable object; material says
+;;    what it is made of, as for any other artifact.
+
+(subclass FoodItem CorpuscularObject)
+(subclass FoodItem Food)
+(documentation FoodItem EnglishWrittenLanguage "A single, countable piece of
+food: a bagel, an apple, a slice of cheese.  The kinds of food (&%Bagel,
+&%Cheese, &%BreadOrBiscuit) are &%Substances; a &%FoodItem is an object made of
+one, for example (and (instance ?X FoodItem) (material Bagel ?X)).")
+
+(=>
+  (instance ?ITEM FoodItem)
+  (exists (?FOOD)
+    (and
+      (subclass ?FOOD Food)
+      (subclass ?FOOD Substance)
+      (material ?FOOD ?ITEM))))
+
+;; ---------------------------------------------------------------------------
+;; 8. Front, back and far (Merge.kif, with the other PositionalAttributes).
+;;    SUMO has FrontFn and BackFn but no attribute for "the car is behind the
+;;    truck", and Near has no opposite.
+
+(instance InFront PositionalAttribute)
+(instance InFront AntiSymmetricPositionalAttribute)
+(instance InFront TransitivePositionalAttribute)
+(contraryAttribute InFront Behind)
+(documentation InFront EnglishWrittenLanguage
+"(&%orientation ?OBJ1 ?OBJ2 &%InFront)
+means that ?OBJ1 is in front of ?OBJ2: nearer than ?OBJ2 to the viewer, or, for
+an object with an intrinsic front (see &%FrontFn), on the side of its front.
+Use &%orientationFrom to name the viewer.")
+
+(instance Behind PositionalAttribute)
+(instance Behind AntiSymmetricPositionalAttribute)
+(instance Behind TransitivePositionalAttribute)
+(documentation Behind EnglishWrittenLanguage
+"(&%orientation ?OBJ1 ?OBJ2 &%Behind)
+means that ?OBJ1 is behind ?OBJ2: farther than ?OBJ2 from the viewer, or, for
+an object with an intrinsic back (see &%BackFn), on the side of its back.  The
+opposite of &%InFront.")
+
+(instance Far PositionalAttribute)
+(instance Far SymmetricPositionalAttribute)
+(contraryAttribute Far Near)
+(contraryAttribute Far Adjacent)
+(documentation Far EnglishWrittenLanguage "The common sense notion of being far
+away, relative to the sizes of the objects and the situation: the opposite of
+&%Near.  Objects that are &%Far from each other are not &%connected.")
+
+(=>
+  (orientation ?OBJ1 ?OBJ2 Far)
+  (not
+    (connected ?OBJ1 ?OBJ2)))
+
+;; ---------------------------------------------------------------------------
+;; 9. Frames of reference (Merge.kif, after orientation).  Left, Right, InFront
+;;    and Behind depend on a viewpoint: the cup is left of the plate for the
+;;    diner and right of it for someone across the table.
+
+(instance orientationFrom QuaternaryPredicate)
+(domain orientationFrom 1 Object)
+(domain orientationFrom 2 Object)
+(domain orientationFrom 3 PositionalAttribute)
+(domain orientationFrom 4 Object)
+(documentation orientationFrom EnglishWrittenLanguage
+"(&%orientationFrom ?OBJ1 ?OBJ2
+?ATTR ?VIEWER) means that ?OBJ1 has the &%PositionalAttribute ?ATTR with
+respect to ?OBJ2 as seen by ?VIEWER, for example (&%orientationFrom Cup1
+Plate1 &%Left Diner1).  &%orientation with a viewpoint-dependent attribute
+(&%Left, &%Right, &%InFront, &%Behind) is then read in the intrinsic frame
+of ?OBJ2, or in an unstated frame.")
+
+;; Above and Below do not depend on the viewer.
+(=>
+  (orientationFrom ?OBJ1 ?OBJ2 Above ?VIEWER)
+  (orientation ?OBJ1 ?OBJ2 Above))
+
+(=>
+  (orientationFrom ?OBJ1 ?OBJ2 Below ?VIEWER)
+  (orientation ?OBJ1 ?OBJ2 Below))
+
+;; Viewers facing the same way agree on left and right.
+(=>
+  (and
+    (orientationFrom ?OBJ1 ?OBJ2 ?ATTR ?VIEWER1)
+    (or
+      (equal ?ATTR Left)
+      (equal ?ATTR Right))
+    (faces ?VIEWER1 ?DIR)
+    (faces ?VIEWER2 ?DIR))
+  (orientationFrom ?OBJ1 ?OBJ2 ?ATTR ?VIEWER2))
+
+;; Viewers facing opposite ways see left and right swapped.
+(=>
+  (and
+    (orientationFrom ?OBJ1 ?OBJ2 Left ?VIEWER1)
+    (faces ?VIEWER1 ?DIR1)
+    (faces ?VIEWER2 ?DIR2)
+    (oppositeDirection ?DIR1 ?DIR2))
+  (orientationFrom ?OBJ1 ?OBJ2 Right ?VIEWER2))
+
+(=>
+  (and
+    (orientationFrom ?OBJ1 ?OBJ2 Right ?VIEWER1)
+    (faces ?VIEWER1 ?DIR1)
+    (faces ?VIEWER2 ?DIR2)
+    (oppositeDirection ?DIR1 ?DIR2))
+  (orientationFrom ?OBJ1 ?OBJ2 Left ?VIEWER2))
+
+;; ---------------------------------------------------------------------------
+;; 10. Support (Merge.kif, after On).  On implies contact and location but not
+;;     that one thing holds the other up.  A rule that an unsupported object
+;;     falls is deliberately left out: it needs a notion of a gravitational
+;;     setting that SUMO does not have, and would wrongly apply to birds,
+;;     balloons and orbiting satellites.
+
+(instance supports BinaryPredicate)
+(instance supports SpatialRelation)
+(instance supports IrreflexiveRelation)
+(domain supports 1 Object)
+(domain supports 2 Object)
+(documentation supports EnglishWrittenLanguage
+"(&%supports ?OBJ1 ?OBJ2) means that
+?OBJ1 bears some of the weight of ?OBJ2 through direct contact: the table
+supports the book on it, the hook supports the coat hanging from it.  Support
+through intermediate objects (the floor under the table) is not
+&%supports.")
+
+(=>
+  (supports ?OBJ1 ?OBJ2)
+  (connected ?OBJ1 ?OBJ2))
+
+(=>
+  (orientation ?OBJ1 ?OBJ2 On)
+  (supports ?OBJ2 ?OBJ1))
+
+;; ---------------------------------------------------------------------------
+;; 11. Fit (Merge.kif, after the fills family).  Whether a thing fits in a hole
+;;     is a matter of size and shape; SUMO can say a thing fills a hole but not
+;;     that it could.
+
+(instance fitsIn BinaryPredicate)
+(instance fitsIn SpatialRelation)
+(domain fitsIn 1 Object)
+(domain fitsIn 2 HoleRegion)
+(documentation fitsIn EnglishWrittenLanguage "(&%fitsIn ?OBJ ?HOLE) means that
+?OBJ is small enough, and of a suitable shape, to be wholly located in the
+&%HoleRegion ?HOLE: the book fits in the drawer.  It does not say that ?OBJ is
+there.")
+
+;; What is wholly in a hole fits in it.
+(=>
+  (and
+    (partiallyFills ?OBJ ?HOLE)
+    (located ?OBJ ?HOLE))
+  (fitsIn ?OBJ ?HOLE))
+
+;; What fits in a hole is not larger than the hole.
+(=>
+  (fitsIn ?OBJ ?HOLE)
+  (not
+    (larger ?OBJ ?HOLE)))
+
+;; Nothing larger than a hole's host fits in the hole.
+(=>
+  (and
+    (hole ?HOLE ?HOST)
+    (larger ?OBJ ?HOST))
+  (not
+    (fitsIn ?OBJ ?HOLE)))
+
+;; ---------------------------------------------------------------------------
+;; 12. Kinds of holes (Merge.kif, after HoleSkinFn).  Casati and Varzi (Holes
+;;     and Other Superficialities, 1994) distinguish superficial hollows,
+;;     perforating tunnels and internal cavities by how a hole opens to the
+;;     outside: through one opening, through two or more, or not at all.
+;;     holeOpening names the openings; the three classes are then defined by
+;;     counting them.  Merge.kif's hole section is already an alignment of the
+;;     same theory, and these axioms follow its documentation:
+;;       * a hole is not part of its host and does not overlap it, so an
+;;         opening, a superficialPart of the hole, is not part of the host
+;;         either;
+;;       * a perfect filler shares no parts with the hole it fills (fills), so
+;;         what is in a hole is recognized by partlyLocated, not by
+;;         overlapsSpatially;
+;;       * a Region need not be self-connected (Region), and a sum of holes in
+;;         one host is a hole (HoleRegion), so two dents in a ball make one
+;;         hole with two openings.  The three classes are therefore defined
+;;         for self-connected holes only.
+
+(instance holeOpening BinaryPredicate)
+(instance holeOpening AsymmetricRelation)
+(domain holeOpening 1 Object)
+(domain holeOpening 2 HoleRegion)
+(documentation holeOpening EnglishWrittenLanguage
+"(&%holeOpening ?OPENING ?HOLE) means that ?OPENING is one of the openings
+(mouths) of the &%HoleRegion ?HOLE: a self-connected &%superficialPart of
+?HOLE where ?HOLE meets what is outside both ?HOLE and its host.  Distinct
+openings of a hole are not &%connected.  A cup's hole has one opening, a
+bagel's two, and a bubble in glass none.")
+
+(=>
+  (holeOpening ?OPENING ?HOLE)
+  (and
+    (superficialPart ?OPENING ?HOLE)
+    (instance ?OPENING SelfConnectedObject)))
+
+;; An opening meets something outside the hole and its host.
+(=>
+  (holeOpening ?OPENING ?HOLE)
+  (exists (?OBJ)
+    (and
+      (meetsSpatially ?OBJ ?OPENING)
+      (not
+        (overlapsSpatially ?OBJ
+          (HoleHostFn ?HOLE)))
+      (not
+        (overlapsSpatially ?OBJ ?HOLE))
+      (not
+        (partlyLocated ?OBJ ?HOLE)))))
+
+;; Distinct openings of a hole are separate.
+(=>
+  (and
+    (holeOpening ?OPENING1 ?HOLE)
+    (holeOpening ?OPENING2 ?HOLE)
+    (not
+      (equal ?OPENING1 ?OPENING2)))
+  (not
+    (connected ?OPENING1 ?OPENING2)))
+
+;; Whatever outside a hole and its host is connected with the hole is
+;; connected with it through an opening.
+(=>
+  (and
+    (hole ?HOLE ?HOST)
+    (connected ?OBJ ?HOLE)
+    (not
+      (overlapsSpatially ?OBJ
+        (HoleHostFn ?HOLE)))
+    (not
+      (overlapsSpatially ?OBJ ?HOLE))
+    (not
+      (partlyLocated ?OBJ ?HOLE)))
+  (exists (?OPENING)
+    (and
+      (holeOpening ?OPENING ?HOLE)
+      (connected ?OBJ ?OPENING))))
+
+(subclass Hollow HoleRegion)
+(subclass Hollow SelfConnectedObject)
+(documentation Hollow EnglishWrittenLanguage
+"A self-connected &%HoleRegion with exactly one opening (see &%holeOpening):
+a depression in its host that is open to the outside on one side only.  The
+inside of a cup or a bowl, a dent, a pothole, a blind hole drilled in a
+board.")
+
+(subclass Perforation HoleRegion)
+(subclass Perforation SelfConnectedObject)
+(documentation Perforation EnglishWrittenLanguage
+"A self-connected &%HoleRegion with two or more openings (see
+&%holeOpening): a tunnel through its host.  The hole of a bagel or a washer,
+the bore of a tube, the eye of a needle, a knotted tunnel through a block.")
+
+(subclass InternalCavity HoleRegion)
+(subclass InternalCavity SelfConnectedObject)
+(documentation InternalCavity EnglishWrittenLanguage
+"A self-connected &%HoleRegion with no opening (see &%holeOpening): it is
+wholly enclosed by its host, and nothing outside the host is &%connected
+with it.  A bubble in glass, the holes in Swiss cheese, the inside of a
+sealed can.")
+
+(disjointDecomposition HoleRegion Hollow Perforation InternalCavity)
+
+(<=>
+  (instance ?HOLE Hollow)
+  (and
+    (instance ?HOLE HoleRegion)
+    (instance ?HOLE SelfConnectedObject)
+    (exists (?OPENING)
+      (and
+        (holeOpening ?OPENING ?HOLE)
+        (forall (?OTHER)
+          (=>
+            (holeOpening ?OTHER ?HOLE)
+            (equal ?OTHER ?OPENING)))))))
+
+(<=>
+  (instance ?HOLE Perforation)
+  (and
+    (instance ?HOLE HoleRegion)
+    (instance ?HOLE SelfConnectedObject)
+    (exists (?OPENING1 ?OPENING2)
+      (and
+        (holeOpening ?OPENING1 ?HOLE)
+        (holeOpening ?OPENING2 ?HOLE)
+        (not
+          (equal ?OPENING1 ?OPENING2))))))
+
+(<=>
+  (instance ?HOLE InternalCavity)
+  (and
+    (instance ?HOLE HoleRegion)
+    (instance ?HOLE SelfConnectedObject)
+    (not
+      (exists (?OPENING)
+        (holeOpening ?OPENING ?HOLE)))))
+
+;; With the rule before Hollow, the definition of InternalCavity entails what
+;; its documentation says: nothing outside the host, and not in the cavity, is
+;; connected with an internal cavity.
+
+;; ---------------------------------------------------------------------------
+;; 13. Motion through holes (Merge.kif, after the fills family, or with
+;;     Motion).  traverses, crosses and penetrates exist, but not passing
+;;     through an opening.
+
+(instance passesThrough BinaryPredicate)
+(domain passesThrough 1 Motion)
+(domain passesThrough 2 HoleRegion)
+(documentation passesThrough EnglishWrittenLanguage "(&%passesThrough ?MOTION
+?HOLE) means that the thing moved in ?MOTION goes through the &%HoleRegion
+?HOLE: the thread passes through the eye of the needle, the train through the
+tunnel.")
+
+;; While it passes through a hole, the moving thing is partly in the hole.
+(=>
+  (and
+    (passesThrough ?MOTION ?HOLE)
+    (patient ?MOTION ?OBJ))
+  (exists (?TIME)
+    (and
+      (temporalPart ?TIME
+        (WhenFn ?MOTION))
+      (holdsDuring ?TIME
+        (partiallyFills ?OBJ ?HOLE)))))
+
+;; Nothing from outside passes through an internal cavity.
+(=>
+  (passesThrough ?MOTION ?HOLE)
+  (not
+    (instance ?HOLE InternalCavity)))
+
+;; ---------------------------------------------------------------------------
+;; 14. Fluids in containers (Merge.kif, after Below; the density facts in
+;;     Mid-level-ontology.kif and Economy.kif).  "The water is below the air
+;;     in the bottle" cannot be stated with SUMO's vertical attributes: Below
+;;     implies that the other thing is On it (contact, and location: the air
+;;     would be located in the water) or Above it (no contact), and the water
+;;     and the air touch.  This section adds
+;;       * Higher and Lower, contact-neutral vertical attributes, which On and
+;;         Above specialize;
+;;       * denser, a qualitative comparison of density, since SUMO has no
+;;         density measure;
+;;       * rules for fluids at rest in a hole of a supported container: they
+;;         layer by density, a liquid touches its container, and a liquid
+;;         does not stand higher than an opening exposed to the outside air.
+;;     Being supported (section 10) is the condition for "at rest under
+;;     gravity": something whose weight is borne is neither weightless nor
+;;     falling.  SUMO has no other way to state the gravitational setting.
+
+(instance Higher PositionalAttribute)
+(instance Higher AntiSymmetricPositionalAttribute)
+(instance Higher TransitivePositionalAttribute)
+(documentation Higher EnglishWrittenLanguage
+"(&%orientation ?OBJ1 ?OBJ2 &%Higher) means that ?OBJ1 is higher than ?OBJ2:
+no part of ?OBJ1 is lower than any part of ?OBJ2.  Unlike &%Above, the two may
+touch, and ?OBJ1 need not be directly over ?OBJ2.  The air in a bottle is
+&%Higher than the water in it; a book &%On a table is &%Higher than the
+table.")
+
+(instance Lower PositionalAttribute)
+(instance Lower AntiSymmetricPositionalAttribute)
+(instance Lower TransitivePositionalAttribute)
+(documentation Lower EnglishWrittenLanguage
+"(&%orientation ?OBJ1 ?OBJ2 &%Lower) means that ?OBJ1 is lower than ?OBJ2: no
+part of ?OBJ1 is higher than any part of ?OBJ2.  The two may touch.  The
+opposite of &%Higher.")
+
+;; Higher and Lower are true opposites (both are contact-neutral), unlike
+;; Above and Below (section 2).
+(oppositeDirection Higher Lower)
+
+(=>
+  (orientation ?OBJ1 ?OBJ2 Above)
+  (orientation ?OBJ1 ?OBJ2 Higher))
+
+(=>
+  (orientation ?OBJ1 ?OBJ2 On)
+  (orientation ?OBJ1 ?OBJ2 Higher))
+
+(instance denser BinaryPredicate)
+(instance denser AsymmetricRelation)
+(instance denser TransitiveRelation)
+(domain denser 1 Object)
+(domain denser 2 Object)
+(documentation denser EnglishWrittenLanguage
+"(&%denser ?OBJ1 ?OBJ2) means that ?OBJ1 has a greater mass per unit volume
+than ?OBJ2, under the same conditions: water is &%denser than vegetable oil,
+and any &%Liquid is &%denser than any &%Gas.")
+
+(=>
+  (and
+    (attribute ?LIQUID Liquid)
+    (attribute ?GAS Gas))
+  (denser ?LIQUID ?GAS))
+
+;; In Economy.kif, beside VegetableOil.
+(=>
+  (and
+    (instance ?WATER WaterSolution)
+    (instance ?OIL VegetableOil))
+  (denser ?WATER ?OIL))
+
+;; Fluids at rest in a hole of a supported container layer by density: of two
+;; separate (non-overlapping) fluids, the denser is lower.  Oil floats on
+;; water; water lies under the air in a bottle.
+(=>
+  (and
+    (supports ?SUPPORT ?HOST)
+    (hole ?HOLE ?HOST)
+    (partiallyFills ?FLUID1 ?HOLE)
+    (partiallyFills ?FLUID2 ?HOLE)
+    (property ?FLUID1 Fluid)
+    (property ?FLUID2 Fluid)
+    (not
+      (overlapsSpatially ?FLUID1 ?FLUID2))
+    (denser ?FLUID1 ?FLUID2))
+  (orientation ?FLUID1 ?FLUID2 Lower))
+
+;; A liquid at rest in a hole of a supported container touches the container.
+(=>
+  (and
+    (supports ?SUPPORT ?HOST)
+    (hole ?HOLE ?HOST)
+    (partiallyFills ?LIQUID ?HOLE)
+    (attribute ?LIQUID Liquid))
+  (connected ?LIQUID ?HOST))
+
+;; A liquid at rest in a supported container is not higher than an opening
+;; of its hole that meets outside air: otherwise it would pour out.  (An
+;; opening closed by something solid, as when a glass of water is turned
+;; upside down on a table, does not meet outside air.)
+(=>
+  (and
+    (supports ?SUPPORT ?HOST)
+    (hole ?HOLE ?HOST)
+    (partiallyFills ?LIQUID ?HOLE)
+    (attribute ?LIQUID Liquid)
+    (holeOpening ?OPENING ?HOLE)
+    (meetsSpatially ?AIR ?OPENING)
+    (attribute ?AIR Gas)
+    (not
+      (partlyLocated ?AIR ?HOLE)))
+  (not
+    (orientation ?LIQUID ?OPENING Higher)))

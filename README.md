@@ -20,6 +20,9 @@ surfaces, and size.  The formalizations use only SUMO's own spatial terms:
 | `spatial_word_problems.md` | the 100 problems, their answers and queries (generated) |
 | `tests/SPnnn_slug.kif.tq` | one Sigma-rs test per problem (generated) |
 | `background.kif` | 22 commonsense rules (SB01-SB22) SUMO lacks, written with SUMO terms only |
+| `proposed_sumo_additions.kif` | proposed new SUMO modeling, for review: the background rules in general form plus new spatial terms |
+| `proposed_tests/` | checks of the proposed hole types (H1 is a consistency check: its query must not be proved) |
+| `results/proposed.csv` | the 100 problems run with `proposed_sumo_additions.kif` in place of `background.kif` |
 | `report.md` | results, prover comparison, SUMO and Sigma-rs findings, and advice on new spatial axioms |
 | `results/results.csv` | the latest run: test, prover, SZS status, seconds |
 | `results/fullkb.csv` | the problems some prover missed, rerun without axiom selection (`FULLKB=1`) |
@@ -44,7 +47,8 @@ python3 scripts/report.py results/results.csv results/fullkb.csv
 Geography.kif and Transportation.kif with `background.kif`, correcting one
 Merge.kif axiom (`contains` stated backwards; see `report.md`).  Every test runs
 with `--lang fof`: the problems need no arithmetic.  `BACKENDS` chooses the
-provers (default `"embedded e native"`).
+provers (default `"embedded e native"`); `BACKGROUND=proposed_sumo_additions.kif`
+runs the tests with the proposed SUMO additions in place of `background.kif`.
 
 ## Adding tests and refinements
 

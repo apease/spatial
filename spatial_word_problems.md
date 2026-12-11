@@ -394,12 +394,12 @@ Uses background rules SB21.
 
 ### SP031 west_chain
 
-The library is west of the park and the park is west of the river. Is the river east of the library?
+The school is west of the park and the park is west of the river. Is the river east of the school?
 
 **Answer:** yes
 
 ```
-(orientation River1 Library1 East)
+(orientation River1 School1 East)
 ```
 
 Uses background rules SB05, SB21.
