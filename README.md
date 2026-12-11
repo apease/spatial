@@ -21,7 +21,7 @@ surfaces, and size.  The formalizations use only SUMO's own spatial terms:
 | `tests/SPnnn_slug.kif.tq` | one Sigma-rs test per problem (generated) |
 | `background.kif` | 22 commonsense rules (SB01-SB22) SUMO lacks, written with SUMO terms only |
 | `proposed_sumo_additions.kif` | proposed new SUMO modeling, for review: the background rules in general form plus new spatial terms |
-| `proposed_tests/` | checks of the proposed hole types (H1 is a consistency check: its query must not be proved) |
+| `proposed_tests/` | checks of the proposed hole types (H1-H6) and fluid layering (L1-L5); H1 and L5 are consistency checks whose queries must not be proved |
 | `results/proposed.csv` | the 100 problems run with `proposed_sumo_additions.kif` in place of `background.kif` |
 | `report.md` | results, prover comparison, SUMO and Sigma-rs findings, and advice on new spatial axioms |
 | `results/results.csv` | the latest run: test, prover, SZS status, seconds |

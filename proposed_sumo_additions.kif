@@ -648,20 +648,27 @@ and any &%Liquid is &%denser than any &%Gas.")
   (denser ?WATER ?OIL))
 
 ;; Fluids at rest in a hole of a supported container layer by density: of two
-;; separate (non-overlapping) fluids, the denser is lower.  Oil floats on
-;; water; water lies under the air in a bottle.
+;; separate (non-overlapping) liquids or gases, the denser is lower.  Oil
+;; floats on water; water lies under the air in a bottle.  (Liquid and Gas
+;; rather than Fluid, which also covers Plasma.)
 (=>
   (and
     (supports ?SUPPORT ?HOST)
     (hole ?HOLE ?HOST)
     (partiallyFills ?FLUID1 ?HOLE)
     (partiallyFills ?FLUID2 ?HOLE)
-    (property ?FLUID1 Fluid)
-    (property ?FLUID2 Fluid)
+    (or
+      (attribute ?FLUID1 Liquid)
+      (attribute ?FLUID1 Gas))
+    (or
+      (attribute ?FLUID2 Liquid)
+      (attribute ?FLUID2 Gas))
     (not
       (overlapsSpatially ?FLUID1 ?FLUID2))
     (denser ?FLUID1 ?FLUID2))
-  (orientation ?FLUID1 ?FLUID2 Lower))
+  (and
+    (orientation ?FLUID1 ?FLUID2 Lower)
+    (orientation ?FLUID2 ?FLUID1 Higher)))
 
 ;; A liquid at rest in a hole of a supported container touches the container.
 (=>

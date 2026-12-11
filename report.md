@@ -404,7 +404,10 @@ Findings 1, 4 and 9 are corrected on the SUMO branch `fix/spatial-axioms`.
    `(instance Above TransitivePositionalAttribute)` and the general rule;
    `Above` occurs in hundreds of axioms, so SInE does not select that fact,
    and SP003, SP029 and SP030 are not proved with selection although they are
-   entailed.  SUMO prefers such general axioms, so SInE should treat a class
+   entailed.  The same happens to facts about attributes and relations in
+   general: the selection for the oil-and-water check L2 had the layering rule
+   but not `(oppositeDirection Higher Lower)`, the symmetry of
+   `oppositeDirection`, or `(subAttribute Liquid Fluid)`.  SUMO prefers such general axioms, so SInE should treat a class
    membership of a symbol in the query (`(instance Above C)`) as always
    relevant, together with the rules that quantify over `C`.
 
@@ -539,6 +542,30 @@ consequence to review: Merge.kif makes every part of a hole in a host also a
 hole in it, so an opening is itself a hole, with openings of its own.  This is
 consistent with SUMO's statement that no hole is atomic.
 
+**Fluids in containers.**  Section 14 adds `Higher`, `Lower` and `denser`
+and three rules for fluids at rest in a supported container.  Four entailment
+checks and one consistency scene are in `proposed_tests/` (L1-L5):
+
+| check | Vampire | E | SUPr |
+|---|---|---|---|
+| L1 water is lower than the air in a bottle | Thm | Thm | T/O |
+| L2 vegetable oil is higher than water in a jar | Thm | T/O | T/O |
+| L3 coffee in a cup touches the cup | Thm | T/O | Thm |
+| L4 milk is not higher than a glass's open mouth | Thm | T/O | T/O |
+
+L5 (water touching the air above it, and oil `On` water) gave no proof of its
+false query on Vampire or E, with or without selection (300 s), and neither
+did H1 or the `(equal North South)` probe with section 14 loaded.  Getting L2 through needed two changes
+to the first draft, both for SInE's sake but sound in their own right: the
+layering rule concludes both `Lower` and the converse `Higher` instead of
+leaving the converse to `oppositeDirection`, and it tests
+`(attribute ?F Liquid)` or `(attribute ?F Gas)` instead of
+`(property ?F Fluid)`, which needs `(subAttribute Liquid Fluid)` and SUMO's
+general subAttribute rule (Fluid also covers Plasma, which the rule now
+leaves out).  With the first draft, every step of L2 was provable on its own,
+but SInE's 906-formula selection left out the `oppositeDirection` and
+`subAttribute` facts the last steps needed (Sigma-rs finding 7).
+
 **The 100 problems.**  With `BACKGROUND=proposed_sumo_additions.kif`
 (`results/proposed.csv`), in place of `background.kif`:
 
@@ -546,10 +573,10 @@ consistent with SUMO's statement that no hole is atomic.
 |---|---:|---:|
 | Vampire (embedded) | 92 | 93 |
 | E | 89 | 92 |
-| SUPr | 90 | 90 |
+| SUPr | 90 | 91 |
 
-With the additions every prover proves SP004, SP021, SP022 and SP098, and E
-also proves SP034 and SP092.  They lose SP003 (three shelves) and SP030
+With the additions every prover proves SP004, SP021, SP022 and SP098, E
+also proves SP034 and SP092, and SUPr SP008.  They lose SP003 (three shelves) and SP030
 (south to north) on every prover, SP029 (north is transitive) on Vampire and
 SUPr, and SP031 on E.  SP003, SP029 and SP030 are still entailed: SUPr
 proves each with the whole knowledge base.  They are lost to selection
