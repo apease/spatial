@@ -35,13 +35,13 @@
 # names a file that is not loaded stops the run.
 #
 # The knowledge base is SUMO's Merge.kif, Mid-level-ontology.kif, Objects.kif,
-# Food.kif, Geography.kif and Transportation.kif, plus background.kif.  Merge.kif
-# is loaded with one axiom corrected (see report.md): SUMO states
+# Food.kif, Geography.kif, Transportation.kif and Economy.kif (VegetableOil and
+# its density), plus background.kif.  An older Merge.kif stated
 #   (=> (contains ?SMALL ?BIG) (partlyLocated ?SMALL ?BIG))
-# but the first argument of contains is the container, so as written the
-# container is located in its contents.  The copy loaded here has
-#   (=> (contains ?BIG ?SMALL) (partlyLocated ?SMALL ?BIG)).
-# A Merge.kif that already has the correction is loaded unchanged.
+# with the arguments of contains reversed; such a copy is loaded with that axiom
+# removed.  Current SUMO has no axiom locating contents at their container:
+# contents are in the container's hole, which does not overlap the container,
+# and in SUMO being located at something means sharing parts with it.
 #
 # SIGMA_PINNED_OWNERSHIP_DISABLE=1 is set: without it Sigma-rs's SInE leaves out
 # background rules that share no rare symbol with the query.
@@ -68,17 +68,14 @@ DB=${DB:-$work/spatial.lmdb}
 python3 - "$KBDIR/Merge.kif" "$work/Merge.kif" <<'EOF'
 import sys
 text = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-old = "(=>\n  (contains ?SMALL ?BIG)\n  (partlyLocated ?SMALL ?BIG))"
-new = "(=>\n  (contains ?BIG ?SMALL)\n  (partlyLocated ?SMALL ?BIG))"
-if text.count(old) == 1:
-    text = text.replace(old, new)
-elif " ".join(new.split()) not in " ".join(text.split()):
-    sys.exit("run_tests.sh: the contains/partlyLocated axiom was not found in Merge.kif")
+for old in ("(=>\n  (contains ?SMALL ?BIG)\n  (partlyLocated ?SMALL ?BIG))\n",
+            "(=>\n  (contains ?BIG ?SMALL)\n  (partlyLocated ?SMALL ?BIG))\n"):
+    text = text.replace(old, "")
 open(sys.argv[2], "w", encoding="utf-8").write(text)
 EOF
 [ -f "$work/Merge.kif" ] || exit 1
 
-LOADED="Merge.kif Mid-level-ontology.kif Objects.kif Food.kif Geography.kif Transportation.kif"
+LOADED="Merge.kif Mid-level-ontology.kif Objects.kif Food.kif Geography.kif Transportation.kif Economy.kif"
 resolve() {
   case "$1" in
     Merge.kif) echo "$work/Merge.kif" ;;

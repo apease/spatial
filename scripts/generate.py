@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 from spatial_data import PROBLEMS  # noqa: E402
 
 KB_FILES = ["Merge.kif", "Mid-level-ontology.kif", "Objects.kif", "Food.kif",
-            "Geography.kif", "Transportation.kif"]
+            "Geography.kif", "Transportation.kif", "Economy.kif"]
 LOGICAL = {"and", "or", "not", "=>", "<=>", "exists", "forall", "equal"}
 TOKEN = re.compile(r'\(|\)|"[^"]*"|[^\s()]+')
 

@@ -4,7 +4,7 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
-(file proposed_sumo_additions.kif)
+(file Economy.kif)
 (instance Jar1 Container)
 (instance Shelf1 Shelf)
 (orientation Jar1 Shelf1 On)
@@ -13,8 +13,7 @@
 (instance Water1 FreshWater)
 (attribute Water1 Liquid)
 (instance Oil1 VegetableOil)
-;; Types SUMO leaves implicit (Sigma-rs reads domains only as preconditions;
-;; VegetableOil is in Economy.kif, which the tests do not load).
+;; Types SUMO leaves implicit (Sigma-rs reads domains only as preconditions).
 (instance Oil1 Mixture)
 (attribute Oil1 Liquid)
 (partiallyFills Water1 JarHole1)

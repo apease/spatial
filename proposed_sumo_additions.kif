@@ -186,7 +186,7 @@
 
 ;; ---------------------------------------------------------------------------
 ;; 5. Connection, location and size (Merge.kif, with connected, located,
-;;    contains and larger).  Replaces SB12, SB15-SB17 and SB22.
+;;    contains and larger).  Replaces SB15-SB17 and SB22.
 
 ;; Things that meet are connected (SUMO states only that connected things
 ;; meet or overlap).
@@ -208,11 +208,11 @@
     (part ?PART ?WHOLE))
   (located ?OBJ ?WHOLE))
 
-;; What a container contains is located at the container (stronger than
-;; Merge.kif's partlyLocated, once that axiom's arguments are corrected).
-(=>
-  (contains ?BIG ?SMALL)
-  (located ?SMALL ?BIG))
+;; Not proposed: "what a container contains is located at the container".
+;; Contents are in the container's hole, a hole does not overlap its host, and
+;; in SUMO being located at something means sharing parts with it, so the rule
+;; (and Merge.kif's partlyLocated version) makes every filled container
+;; contradictory.
 
 ;; A container is larger than what it contains.
 (=>

@@ -588,27 +588,35 @@ Uses SUMO: what an Island meets is not a LandArea.
 
 ### SP046 ball_in_box
 
-A toy box contains a ball. Is the ball located in the box?
+A toy box contains a ball. Is the ball located in a hole of the box?
 
 **Answer:** yes
 
 ```
-(located Ball1 Box1)
+(exists (?H)
+  (and
+    (hole ?H Box1)
+    (located Ball1 ?H)))
 ```
 
-Uses background rules SB12.
+Uses SUMO: contains -> hole + properlyFills; properlyFills -> located.
 
 ### SP047 apple_in_bag_in_box
 
-A box contains a bag, and the bag contains an apple. Is the apple located in the box?
+A box contains a bag, and the bag contains an apple. Is the apple located in a hole of something that is located in a hole of the box?
 
 **Answer:** yes
 
 ```
-(located Apple1 Box1)
+(exists (?X ?H1 ?H2)
+  (and
+    (hole ?H1 Box1)
+    (located ?X ?H1)
+    (hole ?H2 ?X)
+    (located Apple1 ?H2)))
 ```
 
-Uses background rules SB12; SUMO: located is transitive.
+Uses SUMO: contains -> hole + properlyFills; properlyFills -> located.
 
 ### SP048 box_has_a_hole
 
@@ -639,15 +647,18 @@ Uses SUMO: hole + properlyFills -> contains.
 
 ### SP050 wheel_of_toy_in_box
 
-A box contains a toy car, and a wheel is part of the toy car. Is the wheel located in the box?
+A box contains a toy car, and a wheel is part of the toy car. Is the wheel located in a hole of the box?
 
 **Answer:** yes
 
 ```
-(located Wheel1 Box1)
+(exists (?H)
+  (and
+    (hole ?H Box1)
+    (located Wheel1 ?H)))
 ```
 
-Uses background rules SB12; SUMO: located + part -> located.
+Uses SUMO: contains -> hole + properlyFills; properlyFills -> located; located + part -> located.
 
 ### SP051 backpack_bigger_than_book
 
@@ -688,15 +699,19 @@ Uses SUMO: only one object is exactlyLocated at a region.
 
 ### SP054 key_in_coat_pocket
 
-A coat pocket contains a key, and the pocket is part of the coat. Is the key located at the coat?
+A coat pocket contains a key, and the pocket is part of the coat. Is the key located in a hole of a part of the coat?
 
 **Answer:** yes
 
 ```
-(located Key1 Coat1)
+(exists (?P ?H)
+  (and
+    (part ?P Coat1)
+    (hole ?H ?P)
+    (located Key1 ?H)))
 ```
 
-Uses background rules SB12, SB22.
+Uses SUMO: contains -> hole + properlyFills; properlyFills -> located.
 
 ### SP055 cow_outside_paddock
 
@@ -858,17 +873,17 @@ Uses SUMO: fills + properPart of hole -> completelyFills.
 
 ### SP067 soup_in_bowl
 
-Soup properly fills the hollow of a bowl. Does the bowl contain the soup, and is the soup located in it?
+Soup properly fills the hollow of a bowl. Does the bowl contain the soup, and is the soup located in the hollow?
 
 **Answer:** yes
 
 ```
 (and
   (contains Bowl1 Soup1)
-  (located Soup1 Bowl1))
+  (located Soup1 BowlHollow1))
 ```
 
-Uses background rules SB12; SUMO: hole + properlyFills -> contains.
+Uses SUMO: hole + properlyFills -> contains; properlyFills -> located.
 
 ### SP068 nail_completely_fills_hole
 
@@ -948,15 +963,17 @@ Uses SUMO: Inside -> located.
 
 ### SP074 key_in_keyhole
 
-A key properly fills the keyhole of a lock. Is the key located in the lock?
+A key properly fills the keyhole of a lock. Does the lock contain the key, and is the key located in the keyhole?
 
 **Answer:** yes
 
 ```
-(located Key1 Lock1)
+(and
+  (contains Lock1 Key1)
+  (located Key1 Keyhole1))
 ```
 
-Uses background rules SB12; SUMO: hole + properlyFills -> contains.
+Uses SUMO: hole + properlyFills -> contains; properlyFills -> located.
 
 ### SP075 tunnel_holes_overlap
 
@@ -974,15 +991,17 @@ Uses SUMO: overlapping holes -> overlapping hosts.
 
 ### SP076 water_in_glass
 
-Tap water properly fills the hollow of a drinking glass. Is the water located in the glass?
+Tap water properly fills the hollow of a drinking glass. Does the glass contain the water, and is the water located in the hollow?
 
 **Answer:** yes
 
 ```
-(located Water1 Glass1)
+(and
+  (contains Glass1 Water1)
+  (located Water1 GlassHollow1))
 ```
 
-Uses background rules SB12; SUMO: hole + properlyFills -> contains.
+Uses SUMO: hole + properlyFills -> contains; properlyFills -> located.
 
 ### SP077 sand_is_not_corpuscular
 
@@ -999,17 +1018,20 @@ Uses SUMO: disjoint CorpuscularObject Substance.
 
 ### SP078 coffee_in_cup_on_saucer
 
-A cup of coffee stands on a saucer. The cup contains the coffee. Is the coffee located in the cup, and is the cup connected to the saucer?
+A cup of coffee stands on a saucer. The cup contains the coffee. Is the coffee located in a hole of the cup, and is the cup connected to the saucer?
 
 **Answer:** yes
 
 ```
 (and
-  (located Coffee1 Cup1)
+  (exists (?H)
+    (and
+      (hole ?H Cup1)
+      (located Coffee1 ?H)))
   (connected Cup1 Saucer1))
 ```
 
-Uses background rules SB12; SUMO: On -> connected.
+Uses SUMO: contains -> hole + properlyFills; properlyFills -> located; On -> connected.
 
 ### SP079 sand_bucket_size
 
@@ -1078,15 +1100,17 @@ Uses SUMO: Above -> not connected.
 
 ### SP084 air_in_ball
 
-Air properly fills the hollow of a beach ball. Is the air located in the ball?
+Air properly fills the hollow of a beach ball. Does the ball contain the air, and is the air located in the hollow?
 
 **Answer:** yes
 
 ```
-(located Air1 Ball1)
+(and
+  (contains Ball1 Air1)
+  (located Air1 BallHollow1))
 ```
 
-Uses background rules SB12; SUMO: hole + properlyFills -> contains.
+Uses SUMO: hole + properlyFills -> contains; properlyFills -> located.
 
 ### SP085 mud_on_boot
 
@@ -1273,15 +1297,20 @@ Uses background rules SB18; SUMO: contraryAttribute Right Left.
 
 ### SP099 milk_in_carton_in_fridge
 
-A refrigerator contains a carton and the carton contains milk. Is the milk located in the refrigerator?
+A refrigerator contains a carton and the carton contains milk. Is the milk located in a hole of something that is located in a hole of the refrigerator?
 
 **Answer:** yes
 
 ```
-(located Milk1 Fridge1)
+(exists (?X ?H1 ?H2)
+  (and
+    (hole ?H1 Fridge1)
+    (located ?X ?H1)
+    (hole ?H2 ?X)
+    (located Milk1 ?H2)))
 ```
 
-Uses background rules SB12; SUMO: located is transitive.
+Uses SUMO: contains -> hole + properlyFills; properlyFills -> located.
 
 ### SP100 tray_carries_glass
 

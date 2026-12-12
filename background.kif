@@ -79,10 +79,9 @@
     (orientation ?B ?C Inside))
   (orientation ?A ?C Inside))
 
-;; SB12: what a container contains is located at the container.
-(=>
-  (contains ?CONTAINER ?OBJ)
-  (located ?OBJ ?CONTAINER))
+;; SB12 (removed): "what a container contains is located at the container"
+;; contradicts Merge.kif.  Contents are in the container's hole, a hole does not
+;; overlap its host, and being located at something means sharing parts with it.
 
 ;; SB13: a hole is a hole in its principal host (SUMO declares HoleHostFn but
 ;; states nothing about it).
