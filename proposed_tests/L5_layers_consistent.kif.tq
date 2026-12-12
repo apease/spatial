@@ -36,7 +36,7 @@
 (partiallyFills Water2 JarHole1)
 (partiallyFills Oil2 JarHole1)
 (not (overlapsSpatially Water2 Oil2))
-(orientation Oil2 Water2 On)
+(orientation Oil2 Water2 Higher)
 (query
   (orientation Water1 Air1 Higher))
 (answer no)
