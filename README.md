@@ -39,10 +39,18 @@ You need Sigma-rs (`sumo`), a SUMO checkout, and E.
 
 ```bash
 python3 scripts/generate.py --kbdir ~/workspace/sumo
-SUMO=sumo KBDIR=~/workspace/sumo EPROVER=eprover LIMIT=60 JOBS=4 \
+mkdir -p logs/run
+SUMO=sumo KBDIR=~/workspace/sumo EPROVER=eprover LIMIT=60 JOBS=4 LOGDIR=logs/run \
   scripts/run_tests.sh results/results.csv
-python3 scripts/report.py results/results.csv results/fullkb.csv
+python3 scripts/report.py --logs logs/run --fullkb-logs logs/fullkb \
+  results/results.csv results/fullkb.csv
 ```
+
+`report.py --logs` checks every proof: one that does not use the negated
+conjecture is reported as ContradictoryAxioms (the axioms are inconsistent),
+not as proved, and a Theorem with no printed proof (SUPr prints none) is marked
+unverified.  `results/fullkb.csv` and `logs/fullkb` come from rerunning the
+problems no prover proved with `FULLKB=1 LOGDIR=logs/fullkb`.
 
 `run_tests.sh` loads Merge.kif, Mid-level-ontology.kif, Objects.kif, Food.kif,
 Geography.kif, Transportation.kif and Economy.kif with `background.kif`.  An

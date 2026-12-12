@@ -79,180 +79,168 @@ proved without selection from its own files, so the loss is one of selection.
 <!-- results:start -->
 ### Overall
 
-| prover | proved | not proved | median time of a proof |
-|---|---:|---:|---:|
-| Vampire (embedded) | 92 | 8 | 2.4 s |
-| E | 89 | 11 | 3.2 s |
-| SUPr | 90 | 10 | 2.1 s |
+| prover | proved | of which unverified | not proved | median time of a proof |
+|---|---:|---:|---:|---:|
+| Vampire (embedded) | 94 | 0 | 6 | 2.6 s |
+| E | 91 | 0 | 9 | 2.8 s |
+| SUPr | 84 | 84 | 16 | 2.6 s |
 
-Proved by at least one prover: **94**.  By all three: **85**.  By none: **6**.
+Proved by at least one prover: **94**.  By all three: **84**.  By none: **6**.
 
 ### Statuses
 
-| prover | Theorem | Timeout | GaveUp | CounterSatisfiable | Hang | Error |
-|---|---:|---:|---:|---:|---:|---:|
-| Vampire (embedded) | 92 | 7 | 1 | 0 | 0 | 0 |
-| E | 89 | 11 | 0 | 0 | 0 | 0 |
-| SUPr | 90 | 4 | 6 | 0 | 0 | 0 |
+| prover | Theorem | ContradictoryAxioms | Timeout | GaveUp | CounterSatisfiable | Hang | Error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Vampire (embedded) | 94 | 0 | 6 | 0 | 0 | 0 | 0 |
+| E | 91 | 0 | 9 | 0 | 0 | 0 | 0 |
+| SUPr | 84 | 0 | 3 | 13 | 0 | 0 | 0 |
 
-Thm = Theorem (proved); T/O = Timeout; CSat = CounterSatisfiable (the prover saturated the selected axioms without a proof, so an axiom the proof needs was not selected or not translated); GaveUp = stopped incomplete; Hang = killed after ignoring the time limit.
+Thm = Theorem (proved); Thm* = Theorem with no proof printed, so not checked (SUPr prints none); ContrAx = ContradictoryAxioms (the proof does not use the conjecture, so the axioms are inconsistent; not counted as proved); T/O = Timeout; CSat = CounterSatisfiable (the prover saturated the selected axioms without a proof, so an axiom the proof needs was not selected or not translated); GaveUp = stopped incomplete; Hang = killed after ignoring the time limit.
 
 ### By category
 
 | category | problems | Vampire (embedded) | E | SUPr |
 |---|---:|---:|---:|---:|
-| Vertical order | 15 | 14 | 14 | 14 |
-| Left, right and between | 10 | 8 | 8 | 8 |
-| Compass directions | 7 | 6 | 5 | 6 |
-| Contact and proximity | 13 | 13 | 12 | 12 |
-| Containment | 13 | 11 | 11 | 11 |
+| Vertical order | 15 | 15 | 15 | 14 |
+| Left, right and between | 10 | 9 | 9 | 9 |
+| Compass directions | 7 | 5 | 5 | 5 |
+| Contact and proximity | 13 | 13 | 13 | 12 |
+| Containment | 13 | 12 | 9 | 7 |
 | Holes | 17 | 17 | 17 | 16 |
-| Substances | 10 | 10 | 10 | 10 |
-| Parts and surfaces | 8 | 8 | 7 | 8 |
+| Substances | 10 | 10 | 10 | 9 |
+| Parts and surfaces | 8 | 8 | 8 | 8 |
 | Size | 4 | 3 | 3 | 3 |
-| Scenes | 3 | 2 | 2 | 2 |
+| Scenes | 3 | 2 | 2 | 1 |
 
 ### Where the provers disagree
 
 | pattern (Vampire, E, SUPr) | problems |
 |---|---|
-| Vampire (embedded) yes, E yes, SUPr yes | 85: SP001 SP002 SP003 SP005 SP006 SP007 SP009 SP010 SP011 SP012 SP013 SP014 SP015 SP016 SP017 SP018 SP019 SP020 SP023 SP024 SP025 SP026 SP027 SP028 SP030 SP031 SP033 SP035 SP036 SP037 SP038 SP039 SP040 SP042 SP043 SP044 SP045 SP046 SP047 SP048 SP049 SP050 SP052 SP054 SP056 SP057 SP058 SP059 SP061 SP062 SP063 SP064 SP065 SP066 SP067 SP068 SP069 SP070 SP071 SP072 SP073 SP074 SP075 SP076 SP077 SP078 SP079 SP080 SP081 SP082 SP083 SP084 SP085 SP086 SP087 SP088 SP089 SP090 SP091 SP093 SP094 SP096 SP097 SP099 SP100 |
-| Vampire (embedded) yes, E yes, SUPr no | 4: SP008 SP041 SP053 SP060 |
-| Vampire (embedded) yes, E no, SUPr yes | 3: SP029 SP034 SP092 |
-| Vampire (embedded) no, E no, SUPr yes | 2: SP004 SP055 |
-| Vampire (embedded) no, E no, SUPr no | 6: SP021 SP022 SP032 SP051 SP095 SP098 |
+| Vampire (embedded) yes, E yes, SUPr yes | 84: SP001 SP002 SP003 SP004 SP005 SP006 SP007 SP009 SP010 SP011 SP012 SP013 SP014 SP015 SP016 SP017 SP018 SP019 SP020 SP021 SP023 SP024 SP025 SP026 SP027 SP028 SP030 SP031 SP033 SP034 SP035 SP036 SP037 SP038 SP039 SP040 SP042 SP043 SP044 SP045 SP048 SP049 SP052 SP055 SP056 SP057 SP058 SP059 SP061 SP062 SP063 SP064 SP065 SP066 SP067 SP068 SP069 SP070 SP071 SP072 SP073 SP074 SP075 SP076 SP077 SP079 SP080 SP081 SP082 SP083 SP084 SP085 SP086 SP087 SP088 SP089 SP090 SP091 SP092 SP093 SP094 SP096 SP097 SP100 |
+| Vampire (embedded) yes, E yes, SUPr no | 7: SP008 SP041 SP053 SP054 SP060 SP078 SP099 |
+| Vampire (embedded) yes, E no, SUPr no | 3: SP046 SP047 SP050 |
+| Vampire (embedded) no, E no, SUPr no | 6: SP022 SP029 SP032 SP051 SP095 SP098 |
 
 ### The same problems without axiom selection
 
 Each problem that some prover did not prove, run again with `--full-kb`: the
 whole knowledge base goes to the prover instead of SInE's selection.  Each cell
-shows the result with selection, then without.  The E results without selection
-come from E run on Sigma-rs's `--full-kb --keep` TPTP output with Geography.kif's
-ternary `connected` axiom removed (see below).
+shows the result with selection, then without (`scripts/run_tests.sh` with
+`FULLKB=1`).
 
 | test | Vampire (embedded) | E | SUPr |
 |---|---|---|---|
-| SP004 dog_under_table | T/O / Thm 60.2s | T/O / Thm 56.3s | Thm 1.6s / Thm 4.1s |
-| SP008 bunk_bed | Thm 1.4s / Thm 4.0s | Thm 1.4s / T/O | GaveUp / GaveUp |
-| SP021 left_is_antisymmetric | T/O / Thm 53.4s | T/O / Thm 56.6s | GaveUp / Thm 4.1s |
-| SP022 not_both_left_and_right | T/O / Thm 54.0s | T/O / Thm 47.3s | T/O / Thm 5.3s |
-| SP029 north_is_transitive | Thm 1.4s / T/O | T/O / T/O | Thm 1.5s / Thm 5.9s |
-| SP031 west_chain | Thm 2.1s / T/O | Thm 3.3s / T/O | Thm 1.7s / Thm 6.2s |
+| SP022 not_both_left_and_right | T/O / Thm 5.5s | T/O / Thm 29.4s | GaveUp / Thm* 3.5s |
+| SP029 north_is_transitive | T/O / T/O | T/O / T/O | GaveUp / Thm* 5.5s |
 | SP032 pole_vertical_not_horizontal | T/O / T/O | T/O / T/O | GaveUp / GaveUp |
-| SP034 blanket_covers_bed | Thm 2.2s / T/O | T/O / T/O | Thm 2.2s / Thm 5.5s |
-| SP041 painting_on_fridge | Thm 2.7s / T/O | Thm 13.2s / T/O | GaveUp / GaveUp |
-| SP051 backpack_bigger_than_book | GaveUp / T/O | T/O / T/O | GaveUp / GaveUp |
-| SP053 one_car_per_bay | Thm 1.6s / T/O | Thm 2.4s / T/O | T/O / GaveUp |
-| SP055 cow_outside_paddock | T/O / T/O | T/O / T/O | Thm 1.8s / Thm 5.0s |
-| SP060 hole_does_not_overlap_host | Thm 2.7s / Thm 14.2s | Thm 3.2s / Thm 57.0s | T/O / GaveUp |
-| SP092 finger_overlaps_hand | Thm 13.0s / T/O | T/O / T/O | Thm 1.7s / Thm 6.8s |
+| SP051 backpack_bigger_than_book | T/O / T/O | T/O / T/O | GaveUp / GaveUp |
 | SP095 mouse_smaller_than_cat | T/O / T/O | T/O / T/O | GaveUp / GaveUp |
-| SP098 desk_scene | T/O / T/O | T/O / T/O | T/O / Thm 4.0s |
+| SP098 desk_scene | T/O / Thm 49.2s | T/O / Thm 24.6s | T/O / Thm* 5.3s |
 
 ### Every test
 
 | test | category | Vampire (embedded) | E | SUPr | background rules |
 |---|---|---|---|---|---|
-| SP001 book_on_table | Vertical order | Thm 1.5s | Thm 2.2s | Thm 1.7s | - |
-| SP002 candle_above_table | Vertical order | Thm 1.8s | Thm 2.0s | Thm 1.2s | - |
-| SP003 three_shelves | Vertical order | Thm 1.4s | Thm 4.1s | Thm 1.6s | SB01 |
-| SP004 dog_under_table | Vertical order | T/O | T/O | Thm 1.6s | - |
-| SP005 stacked_books | Vertical order | Thm 1.5s | Thm 2.1s | Thm 1.3s | SB08 |
-| SP006 mug_on_coaster | Vertical order | Thm 1.5s | Thm 6.5s | Thm 1.5s | - |
-| SP007 plane_above_cloud | Vertical order | Thm 2.0s | Thm 3.9s | Thm 1.3s | SB06 |
-| SP008 bunk_bed | Vertical order | Thm 1.4s | Thm 1.4s | GaveUp | - |
-| SP009 mattress_on_frame | Vertical order | Thm 1.8s | Thm 3.9s | Thm 1.2s | - |
-| SP010 falling_apple | Vertical order | Thm 1.9s | Thm 2.2s | Thm 1.2s | - |
-| SP011 vase_on_shelf_above_desk | Vertical order | Thm 1.6s | Thm 8.9s | Thm 1.8s | SB09 |
-| SP012 fly_above_cake_on_plate | Vertical order | Thm 1.7s | Thm 13.0s | Thm 1.2s | SB10 |
-| SP013 shower_above_floor | Vertical order | Thm 2.2s | Thm 2.6s | Thm 1.8s | - |
-| SP014 hammock_above_ground | Vertical order | Thm 2.2s | Thm 1.9s | Thm 2.1s | - |
-| SP015 attic_above_basement | Vertical order | Thm 2.5s | Thm 2.4s | Thm 1.9s | SB01 SB06 |
-| SP016 fork_left_of_plate | Left, right and between | Thm 2.3s | Thm 2.2s | Thm 2.0s | SB07 |
-| SP017 knife_right_of_plate | Left, right and between | Thm 2.2s | Thm 2.7s | Thm 1.5s | - |
-| SP018 books_in_a_row | Left, right and between | Thm 1.7s | Thm 32.6s | Thm 2.3s | SB03 |
-| SP019 plate_between_fork_and_knife | Left, right and between | Thm 2.6s | Thm 3.2s | Thm 2.9s | SB18 |
-| SP020 between_is_symmetric | Left, right and between | Thm 2.8s | Thm 3.2s | Thm 2.1s | - |
-| SP021 left_is_antisymmetric | Left, right and between | T/O | T/O | GaveUp | - |
-| SP022 not_both_left_and_right | Left, right and between | T/O | T/O | T/O | - |
-| SP023 right_of_and_left_of | Left, right and between | Thm 2.3s | Thm 2.5s | Thm 2.0s | - |
-| SP024 middle_floor_between | Left, right and between | Thm 2.0s | Thm 2.3s | Thm 2.1s | SB19 |
-| SP025 cars_in_a_queue | Left, right and between | Thm 2.1s | Thm 2.8s | Thm 1.9s | SB04 |
-| SP026 north_and_south | Compass directions | Thm 2.8s | Thm 2.8s | Thm 1.8s | - |
-| SP027 east_and_west | Compass directions | Thm 2.4s | Thm 2.5s | Thm 1.9s | - |
-| SP028 three_towns_north | Compass directions | Thm 2.1s | Thm 2.1s | Thm 1.8s | - |
-| SP029 north_is_transitive | Compass directions | Thm 1.4s | T/O | Thm 1.5s | SB05 |
-| SP030 south_to_north | Compass directions | Thm 2.3s | Thm 2.5s | Thm 2.0s | SB21 |
-| SP031 west_chain | Compass directions | Thm 2.1s | Thm 3.3s | Thm 1.7s | SB05 SB21 |
+| SP001 book_on_table | Vertical order | Thm 1.9s | Thm 2.3s | Thm* 2.0s | - |
+| SP002 candle_above_table | Vertical order | Thm 1.9s | Thm 2.4s | Thm* 1.9s | - |
+| SP003 three_shelves | Vertical order | Thm 2.4s | Thm 2.1s | Thm* 2.0s | SB01 |
+| SP004 dog_under_table | Vertical order | Thm 10.6s | Thm 2.6s | Thm* 3.9s | - |
+| SP005 stacked_books | Vertical order | Thm 2.0s | Thm 2.1s | Thm* 1.8s | SB08 |
+| SP006 mug_on_coaster | Vertical order | Thm 1.9s | Thm 2.3s | Thm* 1.9s | - |
+| SP007 plane_above_cloud | Vertical order | Thm 2.3s | Thm 2.1s | Thm* 1.9s | SB06 |
+| SP008 bunk_bed | Vertical order | Thm 2.1s | Thm 2.7s | GaveUp | - |
+| SP009 mattress_on_frame | Vertical order | Thm 2.5s | Thm 3.0s | Thm* 1.7s | - |
+| SP010 falling_apple | Vertical order | Thm 2.0s | Thm 2.3s | Thm* 2.0s | - |
+| SP011 vase_on_shelf_above_desk | Vertical order | Thm 2.2s | Thm 2.5s | Thm* 2.2s | SB09 |
+| SP012 fly_above_cake_on_plate | Vertical order | Thm 2.7s | Thm 2.6s | Thm* 1.9s | SB10 |
+| SP013 shower_above_floor | Vertical order | Thm 1.9s | Thm 2.2s | Thm* 1.9s | - |
+| SP014 hammock_above_ground | Vertical order | Thm 2.2s | Thm 2.1s | Thm* 1.9s | - |
+| SP015 attic_above_basement | Vertical order | Thm 2.4s | Thm 2.1s | Thm* 1.8s | SB01 SB06 |
+| SP016 fork_left_of_plate | Left, right and between | Thm 2.1s | Thm 2.4s | Thm* 1.9s | SB07 |
+| SP017 knife_right_of_plate | Left, right and between | Thm 1.9s | Thm 2.3s | Thm* 1.8s | - |
+| SP018 books_in_a_row | Left, right and between | Thm 2.0s | Thm 2.5s | Thm* 2.0s | SB03 |
+| SP019 plate_between_fork_and_knife | Left, right and between | Thm 2.4s | Thm 2.2s | Thm* 2.6s | SB18 |
+| SP020 between_is_symmetric | Left, right and between | Thm 2.0s | Thm 2.1s | Thm* 1.9s | - |
+| SP021 left_is_antisymmetric | Left, right and between | Thm 2.0s | Thm 2.3s | Thm* 1.9s | - |
+| SP022 not_both_left_and_right | Left, right and between | T/O | T/O | GaveUp | - |
+| SP023 right_of_and_left_of | Left, right and between | Thm 2.1s | Thm 2.3s | Thm* 2.2s | - |
+| SP024 middle_floor_between | Left, right and between | Thm 2.5s | Thm 2.5s | Thm* 2.5s | SB19 |
+| SP025 cars_in_a_queue | Left, right and between | Thm 2.4s | Thm 2.0s | Thm* 1.9s | SB04 |
+| SP026 north_and_south | Compass directions | Thm 2.0s | Thm 2.4s | Thm* 1.8s | - |
+| SP027 east_and_west | Compass directions | Thm 2.0s | Thm 2.3s | Thm* 2.1s | - |
+| SP028 three_towns_north | Compass directions | Thm 2.2s | Thm 2.2s | Thm* 2.3s | - |
+| SP029 north_is_transitive | Compass directions | T/O | T/O | GaveUp | SB05 |
+| SP030 south_to_north | Compass directions | Thm 3.1s | Thm 2.8s | Thm* 2.7s | SB21 |
+| SP031 west_chain | Compass directions | Thm 3.6s | Thm 2.8s | Thm* 2.2s | SB05 SB21 |
 | SP032 pole_vertical_not_horizontal | Compass directions | T/O | T/O | GaveUp | - |
-| SP033 near_houses_not_touching | Contact and proximity | Thm 3.2s | Thm 3.2s | Thm 1.9s | - |
-| SP034 blanket_covers_bed | Contact and proximity | Thm 2.2s | T/O | Thm 2.2s | - |
-| SP035 adjacent_not_touching_is_near | Contact and proximity | Thm 3.4s | Thm 2.8s | Thm 2.2s | - |
-| SP036 painting_meets_door | Contact and proximity | Thm 2.9s | Thm 5.6s | Thm 2.1s | SB15 |
-| SP037 connected_not_overlapping_meets | Contact and proximity | Thm 2.3s | Thm 2.5s | Thm 2.1s | - |
-| SP038 meeting_is_not_overlapping | Contact and proximity | Thm 2.0s | Thm 2.6s | Thm 2.1s | - |
-| SP039 shared_wall_overlap | Contact and proximity | Thm 3.2s | Thm 2.7s | Thm 1.9s | - |
-| SP040 bridge_connects_banks | Contact and proximity | Thm 2.7s | Thm 8.3s | Thm 2.5s | - |
-| SP041 painting_on_fridge | Contact and proximity | Thm 2.7s | Thm 13.2s | GaveUp | SB15 SB16 |
-| SP042 garden_beside_house | Contact and proximity | Thm 1.6s | Thm 2.1s | Thm 2.4s | - |
-| SP043 box_surrounded_by_cloth | Contact and proximity | Thm 2.6s | Thm 3.3s | Thm 2.2s | - |
-| SP044 shore_meets_water | Contact and proximity | Thm 1.6s | Thm 2.3s | Thm 1.5s | - |
-| SP045 island_neighbor_not_land | Contact and proximity | Thm 1.9s | Thm 2.2s | Thm 2.4s | - |
-| SP046 ball_in_box | Containment | Thm 2.4s | Thm 2.6s | Thm 2.1s | SB12 |
-| SP047 apple_in_bag_in_box | Containment | Thm 2.8s | Thm 4.0s | Thm 2.3s | SB12 |
-| SP048 box_has_a_hole | Containment | Thm 2.5s | Thm 2.3s | Thm 2.1s | - |
-| SP049 bird_in_cave | Containment | Thm 3.3s | Thm 14.8s | Thm 2.2s | - |
-| SP050 wheel_of_toy_in_box | Containment | Thm 2.1s | Thm 4.4s | Thm 2.0s | SB12 |
-| SP051 backpack_bigger_than_book | Containment | GaveUp | T/O | GaveUp | SB17 |
-| SP052 truck_box_pencil_size | Containment | Thm 1.5s | Thm 2.4s | Thm 2.1s | SB17 |
-| SP053 one_car_per_bay | Containment | Thm 1.6s | Thm 2.4s | T/O | - |
-| SP054 key_in_coat_pocket | Containment | Thm 1.6s | Thm 7.5s | Thm 2.1s | SB12 SB22 |
-| SP055 cow_outside_paddock | Containment | T/O | T/O | Thm 1.8s | - |
-| SP056 fish_inside_lake | Containment | Thm 2.5s | Thm 3.1s | Thm 1.9s | - |
-| SP057 nested_regions_inside | Containment | Thm 1.8s | Thm 5.4s | Thm 1.7s | SB11 |
-| SP058 inside_has_interior_part | Containment | Thm 2.6s | Thm 2.7s | Thm 2.2s | - |
-| SP059 host_is_not_a_hole | Holes | Thm 2.6s | Thm 3.0s | Thm 2.4s | - |
-| SP060 hole_does_not_overlap_host | Holes | Thm 2.7s | Thm 3.2s | T/O | - |
-| SP061 hole_connected_to_host | Holes | Thm 2.2s | Thm 2.0s | Thm 2.3s | - |
-| SP062 hole_in_principal_host | Holes | Thm 2.0s | Thm 3.0s | Thm 2.5s | SB13 |
-| SP063 handle_part_of_host | Holes | Thm 2.8s | Thm 3.2s | Thm 1.7s | SB14 |
-| SP064 holes_in_cheese | Holes | Thm 26.0s | Thm 5.9s | Thm 2.1s | - |
-| SP065 cork_tip_fills_neck | Holes | Thm 2.1s | Thm 4.7s | Thm 2.4s | - |
-| SP066 plug_fills_drain | Holes | Thm 2.2s | Thm 4.9s | Thm 2.1s | - |
-| SP067 soup_in_bowl | Holes | Thm 3.0s | Thm 20.5s | Thm 2.3s | SB12 |
-| SP068 nail_completely_fills_hole | Holes | Thm 2.7s | Thm 3.2s | Thm 2.0s | - |
-| SP069 filler_touch_reaches_hole | Holes | Thm 2.3s | Thm 12.0s | Thm 2.5s | - |
-| SP070 lake_water_fills_basin | Holes | Thm 2.5s | Thm 2.3s | Thm 2.1s | - |
-| SP071 crater_has_host | Holes | Thm 2.1s | Thm 2.5s | Thm 1.9s | - |
-| SP072 nail_penetrates_board | Holes | Thm 3.3s | Thm 7.7s | Thm 2.3s | - |
-| SP073 coin_inside_piggy_bank | Holes | Thm 2.4s | Thm 2.6s | Thm 2.3s | - |
-| SP074 key_in_keyhole | Holes | Thm 2.8s | Thm 21.0s | Thm 2.3s | SB12 |
-| SP075 tunnel_holes_overlap | Holes | Thm 2.9s | Thm 18.5s | Thm 2.3s | - |
-| SP076 water_in_glass | Substances | Thm 2.8s | Thm 19.7s | Thm 1.9s | SB12 |
-| SP077 sand_is_not_corpuscular | Substances | Thm 2.5s | Thm 2.6s | Thm 2.2s | - |
-| SP078 coffee_in_cup_on_saucer | Substances | Thm 3.3s | Thm 5.9s | Thm 1.9s | SB12 |
-| SP079 sand_bucket_size | Substances | Thm 2.7s | Thm 3.6s | Thm 2.0s | SB17 |
-| SP080 honey_jar | Substances | Thm 3.2s | Thm 15.5s | Thm 2.4s | - |
-| SP081 milk_partly_fills_glass | Substances | Thm 3.8s | Thm 6.7s | Thm 2.6s | - |
-| SP082 oil_on_water | Substances | Thm 3.1s | Thm 5.5s | Thm 2.0s | - |
-| SP083 smoke_above_candle | Substances | Thm 2.7s | Thm 4.8s | Thm 5.5s | - |
-| SP084 air_in_ball | Substances | Thm 2.6s | Thm 7.7s | Thm 2.0s | SB12 |
-| SP085 mud_on_boot | Substances | Thm 2.8s | Thm 2.7s | Thm 2.3s | SB15 SB16 |
-| SP086 label_below_lid | Parts and surfaces | Thm 2.8s | Thm 14.7s | Thm 2.5s | - |
-| SP087 cap_above_bottle_bottom | Parts and surfaces | Thm 2.9s | Thm 21.7s | Thm 1.7s | - |
-| SP088 paint_part_of_surface | Parts and surfaces | Thm 2.5s | Thm 10.0s | Thm 2.1s | - |
-| SP089 shell_not_interior | Parts and surfaces | Thm 2.4s | Thm 4.4s | Thm 2.8s | - |
-| SP090 seed_and_wax | Parts and surfaces | Thm 4.2s | Thm 3.8s | Thm 2.3s | - |
-| SP091 book_meets_tabletop | Parts and surfaces | Thm 2.6s | Thm 12.9s | Thm 2.2s | SB20 |
-| SP092 finger_overlaps_hand | Parts and surfaces | Thm 13.0s | T/O | Thm 1.7s | - |
-| SP093 lid_has_container | Parts and surfaces | Thm 2.2s | Thm 2.2s | Thm 2.7s | - |
-| SP094 elephant_horse_dog | Size | Thm 2.0s | Thm 2.5s | Thm 2.2s | - |
+| SP033 near_houses_not_touching | Contact and proximity | Thm 2.4s | Thm 2.3s | Thm* 2.4s | - |
+| SP034 blanket_covers_bed | Contact and proximity | Thm 2.2s | Thm 2.3s | Thm* 2.3s | - |
+| SP035 adjacent_not_touching_is_near | Contact and proximity | Thm 2.4s | Thm 2.3s | Thm* 2.2s | - |
+| SP036 painting_meets_door | Contact and proximity | Thm 2.2s | Thm 2.4s | Thm* 2.1s | SB15 |
+| SP037 connected_not_overlapping_meets | Contact and proximity | Thm 2.2s | Thm 2.5s | Thm* 2.2s | - |
+| SP038 meeting_is_not_overlapping | Contact and proximity | Thm 2.3s | Thm 2.5s | Thm* 2.3s | - |
+| SP039 shared_wall_overlap | Contact and proximity | Thm 2.4s | Thm 2.5s | Thm* 2.8s | - |
+| SP040 bridge_connects_banks | Contact and proximity | Thm 3.0s | Thm 4.2s | Thm* 3.1s | - |
+| SP041 painting_on_fridge | Contact and proximity | Thm 3.4s | Thm 2.7s | T/O | SB15 SB16 |
+| SP042 garden_beside_house | Contact and proximity | Thm 2.6s | Thm 2.9s | Thm* 2.5s | - |
+| SP043 box_surrounded_by_cloth | Contact and proximity | Thm 3.1s | Thm 3.0s | Thm* 2.9s | - |
+| SP044 shore_meets_water | Contact and proximity | Thm 2.5s | Thm 2.5s | Thm* 2.5s | - |
+| SP045 island_neighbor_not_land | Contact and proximity | Thm 2.7s | Thm 3.0s | Thm* 2.6s | - |
+| SP046 ball_in_box | Containment | Thm 18.7s | T/O | GaveUp | - |
+| SP047 apple_in_bag_in_box | Containment | Thm 4.4s | T/O | GaveUp | - |
+| SP048 box_has_a_hole | Containment | Thm 2.5s | Thm 2.7s | Thm* 3.1s | - |
+| SP049 bird_in_cave | Containment | Thm 2.6s | Thm 3.5s | Thm* 3.4s | - |
+| SP050 wheel_of_toy_in_box | Containment | Thm 6.4s | T/O | GaveUp | - |
+| SP051 backpack_bigger_than_book | Containment | T/O | T/O | GaveUp | SB17 |
+| SP052 truck_box_pencil_size | Containment | Thm 3.8s | Thm 3.5s | Thm* 2.4s | SB17 |
+| SP053 one_car_per_bay | Containment | Thm 2.6s | Thm 2.6s | T/O | - |
+| SP054 key_in_coat_pocket | Containment | Thm 4.1s | Thm 25.3s | GaveUp | - |
+| SP055 cow_outside_paddock | Containment | Thm 2.5s | Thm 3.1s | Thm* 2.7s | - |
+| SP056 fish_inside_lake | Containment | Thm 2.6s | Thm 3.4s | Thm* 3.2s | - |
+| SP057 nested_regions_inside | Containment | Thm 3.2s | Thm 4.0s | Thm* 3.0s | SB11 |
+| SP058 inside_has_interior_part | Containment | Thm 2.8s | Thm 2.7s | Thm* 3.1s | - |
+| SP059 host_is_not_a_hole | Holes | Thm 2.8s | Thm 3.0s | Thm* 3.0s | - |
+| SP060 hole_does_not_overlap_host | Holes | Thm 2.8s | Thm 2.8s | GaveUp | - |
+| SP061 hole_connected_to_host | Holes | Thm 2.8s | Thm 3.0s | Thm* 2.6s | - |
+| SP062 hole_in_principal_host | Holes | Thm 2.8s | Thm 2.7s | Thm* 2.9s | SB13 |
+| SP063 handle_part_of_host | Holes | Thm 2.6s | Thm 3.0s | Thm* 3.4s | SB14 |
+| SP064 holes_in_cheese | Holes | Thm 2.5s | Thm 2.6s | Thm* 2.6s | - |
+| SP065 cork_tip_fills_neck | Holes | Thm 2.6s | Thm 3.4s | Thm* 3.0s | - |
+| SP066 plug_fills_drain | Holes | Thm 2.7s | Thm 3.0s | Thm* 3.1s | - |
+| SP067 soup_in_bowl | Holes | Thm 3.1s | Thm 3.0s | Thm* 2.7s | - |
+| SP068 nail_completely_fills_hole | Holes | Thm 3.3s | Thm 3.2s | Thm* 2.8s | - |
+| SP069 filler_touch_reaches_hole | Holes | Thm 2.8s | Thm 2.8s | Thm* 3.0s | - |
+| SP070 lake_water_fills_basin | Holes | Thm 3.2s | Thm 3.4s | Thm* 2.6s | - |
+| SP071 crater_has_host | Holes | Thm 2.4s | Thm 2.8s | Thm* 2.7s | - |
+| SP072 nail_penetrates_board | Holes | Thm 2.5s | Thm 3.1s | Thm* 2.8s | - |
+| SP073 coin_inside_piggy_bank | Holes | Thm 2.6s | Thm 3.1s | Thm* 2.6s | - |
+| SP074 key_in_keyhole | Holes | Thm 3.3s | Thm 3.5s | Thm* 3.2s | - |
+| SP075 tunnel_holes_overlap | Holes | Thm 3.1s | Thm 3.5s | Thm* 3.0s | - |
+| SP076 water_in_glass | Substances | Thm 3.6s | Thm 2.9s | Thm* 3.2s | - |
+| SP077 sand_is_not_corpuscular | Substances | Thm 2.9s | Thm 3.1s | Thm* 3.0s | - |
+| SP078 coffee_in_cup_on_saucer | Substances | Thm 6.7s | Thm 16.0s | GaveUp | - |
+| SP079 sand_bucket_size | Substances | Thm 2.5s | Thm 2.9s | Thm* 2.6s | SB17 |
+| SP080 honey_jar | Substances | Thm 2.5s | Thm 3.1s | Thm* 2.8s | - |
+| SP081 milk_partly_fills_glass | Substances | Thm 2.9s | Thm 3.1s | Thm* 2.7s | - |
+| SP082 oil_on_water | Substances | Thm 2.5s | Thm 2.8s | Thm* 2.7s | - |
+| SP083 smoke_above_candle | Substances | Thm 2.6s | Thm 3.6s | Thm* 4.6s | - |
+| SP084 air_in_ball | Substances | Thm 2.7s | Thm 3.2s | Thm* 2.6s | - |
+| SP085 mud_on_boot | Substances | Thm 3.3s | Thm 2.6s | Thm* 2.5s | SB15 SB16 |
+| SP086 label_below_lid | Parts and surfaces | Thm 3.3s | Thm 7.5s | Thm* 2.7s | - |
+| SP087 cap_above_bottle_bottom | Parts and surfaces | Thm 4.1s | Thm 8.2s | Thm* 3.2s | - |
+| SP088 paint_part_of_surface | Parts and surfaces | Thm 2.9s | Thm 2.7s | Thm* 2.4s | - |
+| SP089 shell_not_interior | Parts and surfaces | Thm 3.0s | Thm 2.9s | Thm* 3.1s | - |
+| SP090 seed_and_wax | Parts and surfaces | Thm 2.7s | Thm 3.1s | Thm* 2.4s | - |
+| SP091 book_meets_tabletop | Parts and surfaces | Thm 3.1s | Thm 3.2s | Thm* 2.7s | SB20 |
+| SP092 finger_overlaps_hand | Parts and surfaces | Thm 3.3s | Thm 4.6s | Thm* 2.8s | - |
+| SP093 lid_has_container | Parts and surfaces | Thm 3.2s | Thm 4.6s | Thm* 4.3s | - |
+| SP094 elephant_horse_dog | Size | Thm 3.5s | Thm 2.8s | Thm* 3.2s | - |
 | SP095 mouse_smaller_than_cat | Size | T/O | T/O | GaveUp | - |
-| SP096 size_is_asymmetric | Size | Thm 2.2s | Thm 2.0s | Thm 2.2s | - |
-| SP097 box_ball_marble | Size | Thm 2.0s | Thm 2.9s | Thm 2.0s | SB17 |
+| SP096 size_is_asymmetric | Size | Thm 3.8s | Thm 3.4s | Thm* 3.0s | - |
+| SP097 box_ball_marble | Size | Thm 3.3s | Thm 3.4s | Thm* 2.5s | SB17 |
 | SP098 desk_scene | Scenes | T/O | T/O | T/O | SB18 |
-| SP099 milk_in_carton_in_fridge | Scenes | Thm 2.5s | Thm 4.9s | Thm 1.8s | SB12 |
-| SP100 tray_carries_glass | Scenes | Thm 3.1s | Thm 12.0s | Thm 2.3s | - |
+| SP099 milk_in_carton_in_fridge | Scenes | Thm 3.6s | Thm 21.8s | GaveUp | - |
+| SP100 tray_carries_glass | Scenes | Thm 2.9s | Thm 3.3s | Thm* 2.8s | - |
 <!-- results:end -->
 
 ## Why problems are not proved
