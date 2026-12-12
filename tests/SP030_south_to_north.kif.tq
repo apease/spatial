@@ -16,10 +16,6 @@
 (instance Harbor1 Harbor)
 (instance Station1 TrainStation)
 (orientation Harbor1 Station1 South)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Station1 CorpuscularObject)
 
 (query
   (orientation Station1 Harbor1 North))

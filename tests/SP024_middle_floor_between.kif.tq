@@ -20,7 +20,6 @@
 ;; has only (subclass Artifact Object)), and an argument has its relation's
 ;; domain class (Sigma-rs reads domains only as preconditions).
 (instance Clock1 CorpuscularObject)
-(instance Fireplace1 CorpuscularObject)
 (instance Rug1 CorpuscularObject)
 
 (query

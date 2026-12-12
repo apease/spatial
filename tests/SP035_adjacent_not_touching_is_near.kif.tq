@@ -15,10 +15,6 @@
 (orientation Garage1 House1 Adjacent)
 (not
   (connected Garage1 House1))
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Garage1 CorpuscularObject)
 
 (query
   (orientation House1 Garage1 Near))

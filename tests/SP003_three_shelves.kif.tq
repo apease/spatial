@@ -17,12 +17,6 @@
 (instance BottomShelf Shelf)
 (orientation TopShelf MiddleShelf Above)
 (orientation MiddleShelf BottomShelf Above)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance TopShelf CorpuscularObject)
-(instance MiddleShelf CorpuscularObject)
-(instance BottomShelf CorpuscularObject)
 
 (query
   (orientation TopShelf BottomShelf Above))

@@ -18,11 +18,6 @@
 (instance Apple1 Apple)
 (contains Box1 Bag1)
 (contains Bag1 Apple1)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Box1 CorpuscularObject)
-(instance Bag1 CorpuscularObject)
 
 (query
   (located Apple1 Box1))

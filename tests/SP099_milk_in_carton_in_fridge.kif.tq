@@ -17,11 +17,6 @@
 (instance Milk1 Milk)
 (contains Fridge1 Carton1)
 (contains Carton1 Milk1)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Fridge1 CorpuscularObject)
-(instance Carton1 CorpuscularObject)
 
 (query
   (located Milk1 Fridge1))

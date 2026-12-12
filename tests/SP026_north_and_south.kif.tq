@@ -13,10 +13,6 @@
 (instance Barn1 Barn)
 (instance Farmhouse1 House)
 (orientation Barn1 Farmhouse1 North)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Barn1 CorpuscularObject)
 
 (query
   (orientation Farmhouse1 Barn1 South))

@@ -21,7 +21,6 @@
 ;; domain class (Sigma-rs reads domains only as preconditions).
 (instance Carry1 CorpuscularObject)
 (instance Tray1 CorpuscularObject)
-(instance Glass1 CorpuscularObject)
 
 (query
   (objectTransferred Carry1 Glass1))

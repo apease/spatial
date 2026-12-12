@@ -21,7 +21,6 @@
 ;; domain class (Sigma-rs reads domains only as preconditions).
 (instance Key1 CorpuscularObject)
 (instance Pocket1 CorpuscularObject)
-(instance Coat1 CorpuscularObject)
 
 (query
   (located Key1 Coat1))

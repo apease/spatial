@@ -16,12 +16,6 @@
 (instance Basement1 Basement)
 (orientation Attic1 Bedroom1 Above)
 (orientation Bedroom1 Basement1 Above)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Attic1 CorpuscularObject)
-(instance Bedroom1 CorpuscularObject)
-(instance Basement1 CorpuscularObject)
 
 (query
   (orientation Basement1 Attic1 Below))

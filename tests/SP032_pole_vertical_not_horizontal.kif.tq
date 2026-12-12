@@ -13,10 +13,6 @@
 (instance Pole1 Mast)
 (instance Ground1 LandArea)
 (orientation Pole1 Ground1 Vertical)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Pole1 CorpuscularObject)
 
 (query
   (not

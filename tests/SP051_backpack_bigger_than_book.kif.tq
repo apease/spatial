@@ -16,10 +16,6 @@
 (instance Backpack1 Backpack)
 (instance Book1 Book)
 (contains Backpack1 Book1)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Backpack1 CorpuscularObject)
 
 (query
   (smaller Book1 Backpack1))

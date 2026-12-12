@@ -16,10 +16,6 @@
 (instance GlassTop1 Glass)
 (orientation Book1 Desk1 On)
 (top GlassTop1 Desk1)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Desk1 CorpuscularObject)
 
 (query
   (meetsSpatially Book1 GlassTop1))

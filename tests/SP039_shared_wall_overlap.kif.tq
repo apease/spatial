@@ -15,10 +15,6 @@
 (instance Wall1 Wall)
 (part Wall1 Apt1)
 (part Wall1 Apt2)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Wall1 CorpuscularObject)
 
 (query
   (overlapsSpatially Apt1 Apt2))

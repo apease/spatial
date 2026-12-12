@@ -13,6 +13,12 @@
 ;; New terms: TransitivePositionalAttribute, InFront, Behind, Far,
 ;; orientationFrom, supports, fitsIn, Perforation, Hollow, InternalCavity,
 ;; passesThrough, holeOpening, FoodItem, Higher, Lower, denser.
+;;
+;; English formats: every new term has a termFormat, and every new relation
+;; also has a format in the style of the existing spatial relations; each
+;; follows the term's documentation statement.  A PositionalAttribute's
+;; termFormat is read inside orientation's format "%1 is %n %3 to %2", as for
+;; Left ("left of") and North ("north of").
 
 ;; ---------------------------------------------------------------------------
 ;; 1. Transitive positional attributes (Merge.kif, after
@@ -24,6 +30,8 @@
 &%PositionalAttributes that chain: if ?O1 has the attribute with respect to
 ?O2, and ?O2 with respect to ?O3, then ?O1 has it with respect to ?O3.  &%Above,
 &%Left and &%North are transitive; &%On, &%Near and &%Adjacent are not.")
+(termFormat EnglishWrittenLanguage TransitivePositionalAttribute
+  "transitive positional attribute")
 
 (=>
   (and
@@ -241,6 +249,7 @@
 food: a bagel, an apple, a slice of cheese.  The kinds of food (&%Bagel,
 &%Cheese, &%BreadOrBiscuit) are &%Substances; a &%FoodItem is an object made of
 one, for example (and (instance ?X FoodItem) (material Bagel ?X)).")
+(termFormat EnglishWrittenLanguage FoodItem "food item")
 
 (=>
   (instance ?ITEM FoodItem)
@@ -264,6 +273,7 @@ one, for example (and (instance ?X FoodItem) (material Bagel ?X)).")
 means that ?OBJ1 is in front of ?OBJ2: nearer than ?OBJ2 to the viewer, or, for
 an object with an intrinsic front (see &%FrontFn), on the side of its front.
 Use &%orientationFrom to name the viewer.")
+(termFormat EnglishWrittenLanguage InFront "in front of")
 
 (instance Behind PositionalAttribute)
 (instance Behind AntiSymmetricPositionalAttribute)
@@ -273,6 +283,7 @@ Use &%orientationFrom to name the viewer.")
 means that ?OBJ1 is behind ?OBJ2: farther than ?OBJ2 from the viewer, or, for
 an object with an intrinsic back (see &%BackFn), on the side of its back.  The
 opposite of &%InFront.")
+(termFormat EnglishWrittenLanguage Behind "behind")
 
 (instance Far PositionalAttribute)
 (instance Far SymmetricPositionalAttribute)
@@ -281,6 +292,7 @@ opposite of &%InFront.")
 (documentation Far EnglishWrittenLanguage "The common sense notion of being far
 away, relative to the sizes of the objects and the situation: the opposite of
 &%Near.  Objects that are &%Far from each other are not &%connected.")
+(termFormat EnglishWrittenLanguage Far "far from")
 
 (=>
   (orientation ?OBJ1 ?OBJ2 Far)
@@ -304,6 +316,9 @@ respect to ?OBJ2 as seen by ?VIEWER, for example (&%orientationFrom Cup1
 Plate1 &%Left Diner1).  &%orientation with a viewpoint-dependent attribute
 (&%Left, &%Right, &%InFront, &%Behind) is then read in the intrinsic frame
 of ?OBJ2, or in an unstated frame.")
+(termFormat EnglishWrittenLanguage orientationFrom "orientation from")
+(format EnglishWrittenLanguage orientationFrom
+  "%1 is %n %3 %2 as seen by %4")
 
 ;; Above and Below do not depend on the viewer.
 (=>
@@ -360,6 +375,8 @@ of ?OBJ2, or in an unstated frame.")
 supports the book on it, the hook supports the coat hanging from it.  Support
 through intermediate objects (the floor under the table) is not
 &%supports.")
+(termFormat EnglishWrittenLanguage supports "supports")
+(format EnglishWrittenLanguage supports "%1 %n{doesn't} &%support%p{s} %2")
 
 (=>
   (supports ?OBJ1 ?OBJ2)
@@ -382,6 +399,8 @@ through intermediate objects (the floor under the table) is not
 ?OBJ is small enough, and of a suitable shape, to be wholly located in the
 &%HoleRegion ?HOLE: the book fits in the drawer.  It does not say that ?OBJ is
 there.")
+(termFormat EnglishWrittenLanguage fitsIn "fits in")
+(format EnglishWrittenLanguage fitsIn "%1 %n{doesn't} &%fit%p{s} in %2")
 
 ;; What is wholly in a hole fits in it.
 (=>
@@ -433,6 +452,8 @@ there.")
 ?HOLE where ?HOLE meets what is outside both ?HOLE and its host.  Distinct
 openings of a hole are not &%connected.  A cup's hole has one opening, a
 bagel's two, and a bubble in glass none.")
+(termFormat EnglishWrittenLanguage holeOpening "hole opening")
+(format EnglishWrittenLanguage holeOpening "%1 is %n an &%opening of %2")
 
 (=>
   (holeOpening ?OPENING ?HOLE)
@@ -489,6 +510,7 @@ bagel's two, and a bubble in glass none.")
 a depression in its host that is open to the outside on one side only.  The
 inside of a cup or a bowl, a dent, a pothole, a blind hole drilled in a
 board.")
+(termFormat EnglishWrittenLanguage Hollow "hollow")
 
 (subclass Perforation HoleRegion)
 (subclass Perforation SelfConnectedObject)
@@ -496,6 +518,7 @@ board.")
 "A self-connected &%HoleRegion with two or more openings (see
 &%holeOpening): a tunnel through its host.  The hole of a bagel or a washer,
 the bore of a tube, the eye of a needle, a knotted tunnel through a block.")
+(termFormat EnglishWrittenLanguage Perforation "perforation")
 
 (subclass InternalCavity HoleRegion)
 (subclass InternalCavity SelfConnectedObject)
@@ -504,6 +527,7 @@ the bore of a tube, the eye of a needle, a knotted tunnel through a block.")
 wholly enclosed by its host, and nothing outside the host is &%connected
 with it.  A bubble in glass, the holes in Swiss cheese, the inside of a
 sealed can.")
+(termFormat EnglishWrittenLanguage InternalCavity "internal cavity")
 
 (disjointDecomposition HoleRegion Hollow Perforation InternalCavity)
 
@@ -557,6 +581,9 @@ sealed can.")
 ?HOLE) means that the thing moved in ?MOTION goes through the &%HoleRegion
 ?HOLE: the thread passes through the eye of the needle, the train through the
 tunnel.")
+(termFormat EnglishWrittenLanguage passesThrough "passes through")
+(format EnglishWrittenLanguage passesThrough
+  "the thing moved in %1 %n{doesn't} &%pass%p{es} through %2")
 
 ;; While it passes through a hole, the moving thing is partly in the hole.
 (=>
@@ -603,6 +630,7 @@ no part of ?OBJ1 is lower than any part of ?OBJ2.  Unlike &%Above, the two may
 touch, and ?OBJ1 need not be directly over ?OBJ2.  The air in a bottle is
 &%Higher than the water in it; a book &%On a table is &%Higher than the
 table.")
+(termFormat EnglishWrittenLanguage Higher "higher than")
 
 (instance Lower PositionalAttribute)
 (instance Lower AntiSymmetricPositionalAttribute)
@@ -611,6 +639,7 @@ table.")
 "(&%orientation ?OBJ1 ?OBJ2 &%Lower) means that ?OBJ1 is lower than ?OBJ2: no
 part of ?OBJ1 is higher than any part of ?OBJ2.  The two may touch.  The
 opposite of &%Higher.")
+(termFormat EnglishWrittenLanguage Lower "lower than")
 
 ;; Higher and Lower are true opposites (both are contact-neutral), unlike
 ;; Above and Below (section 2).
@@ -633,6 +662,8 @@ opposite of &%Higher.")
 "(&%denser ?OBJ1 ?OBJ2) means that ?OBJ1 has a greater mass per unit volume
 than ?OBJ2, under the same conditions: water is &%denser than vegetable oil,
 and any &%Liquid is &%denser than any &%Gas.")
+(termFormat EnglishWrittenLanguage denser "denser")
+(format EnglishWrittenLanguage denser "%1 is %n &%denser than %2")
 
 (=>
   (and
@@ -696,42 +727,3 @@ and any &%Liquid is &%denser than any &%Gas.")
       (partlyLocated ?AIR ?HOLE)))
   (not
     (orientation ?LIQUID ?OPENING Higher)))
-
-;; ---------------------------------------------------------------------------
-;; 15. English formats (english_format.kif, or beside each term).  Every new
-;;     term has a termFormat; every new relation also has a format, in the
-;;     style of the existing spatial relations.  A PositionalAttribute's
-;;     termFormat is read inside orientation's format "%1 is %n %3 to %2", as
-;;     for Left ("left of") and North ("north of").
-
-(termFormat EnglishWrittenLanguage TransitivePositionalAttribute
-  "transitive positional attribute")
-(termFormat EnglishWrittenLanguage InFront "in front of")
-(termFormat EnglishWrittenLanguage Behind "behind")
-(termFormat EnglishWrittenLanguage Far "far from")
-(termFormat EnglishWrittenLanguage Higher "higher than")
-(termFormat EnglishWrittenLanguage Lower "lower than")
-(termFormat EnglishWrittenLanguage FoodItem "food item")
-(termFormat EnglishWrittenLanguage Hollow "hollow")
-(termFormat EnglishWrittenLanguage Perforation "perforation")
-(termFormat EnglishWrittenLanguage InternalCavity "internal cavity")
-
-(termFormat EnglishWrittenLanguage orientationFrom "orientation from")
-(format EnglishWrittenLanguage orientationFrom
-  "%1 is %n %3 %2 as seen by %4")
-
-(termFormat EnglishWrittenLanguage supports "supports")
-(format EnglishWrittenLanguage supports "%1 %n{doesn't} &%support%p{s} %2")
-
-(termFormat EnglishWrittenLanguage fitsIn "fits in")
-(format EnglishWrittenLanguage fitsIn "%1 %n{doesn't} &%fit%p{s} in %2")
-
-(termFormat EnglishWrittenLanguage holeOpening "hole opening")
-(format EnglishWrittenLanguage holeOpening "%1 is %n an &%opening of %2")
-
-(termFormat EnglishWrittenLanguage passesThrough "passes through")
-(format EnglishWrittenLanguage passesThrough
-  "the thing moved in %1 %n{doesn't} &%pass%p{es} through %2")
-
-(termFormat EnglishWrittenLanguage denser "denser")
-(format EnglishWrittenLanguage denser "%1 is %n &%denser than %2")

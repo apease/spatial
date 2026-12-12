@@ -13,11 +13,6 @@
 (instance Chair1 Chair)
 (instance Sofa1 Sofa)
 (orientation Chair1 Sofa1 Left)
-;; Types SUMO leaves implicit: an artifact is a CorpuscularObject (SUMO
-;; has only (subclass Artifact Object)), and an argument has its relation's
-;; domain class (Sigma-rs reads domains only as preconditions).
-(instance Chair1 CorpuscularObject)
-(instance Sofa1 CorpuscularObject)
 
 (query
   (not
