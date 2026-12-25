@@ -10,7 +10,7 @@ Reads scripts/spatial_data.py and writes
 It also checks every problem against the SUMO files the tests load (KB_FILES):
   * every relation, function, class and attribute a problem uses must be
     defined there (problem individuals such as Book1 are exempt);
-  * an individual whose class SUMO does not place under SelfConnectedObject or
+  * an Object whose class SUMO does not place under SelfConnectedObject or
     Region (most artifacts: SUMO has (subclass Artifact Object) only) gets
     (instance X CorpuscularObject), so that relations whose arguments must be
     self-connected objects (contains, hole, top, bottom) apply to it;
@@ -158,7 +158,7 @@ def check_and_type(p, kb):
     for x, classes in list(known.items()):
         if "Collection" in classes:
             errors.append(f"SP{p['n']:03d}: {x} is a Collection, not a physical object")
-        elif not classes & {"SelfConnectedObject", "Region"}:
+        elif "Object" in classes and not classes & {"SelfConnectedObject", "Region"}:
             extra.append(f"(instance {x} CorpuscularObject)")
             classes.update(kb.supers("CorpuscularObject") | {"CorpuscularObject"})
     # SUMO's domain declarations type the arguments of a ground fact; Sigma-rs
